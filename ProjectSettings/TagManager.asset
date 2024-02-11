@@ -44,3 +44,9 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Decorations
+    uniqueID: 1854470551
+    locked: 0
+  - name: First plan
+    uniqueID: 1990551319
+    locked: 0

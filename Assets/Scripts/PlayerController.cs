@@ -90,7 +90,7 @@ public class PlayerController : MonoBehaviour
             anim.SetFloat("xSpeed", Mathf.Abs(theRB.velocity.x));
             anim.SetFloat("ySpeed", theRB.velocity.y);
             anim.SetBool("isGrounded", isGrounded);
-            anim.SetBool("isDoubleJumping", isDoubleJumping);
+            // anim.SetBool("isDoubleJumping", isDoubleJumping);
         } else 
         {
             knockbackCounter -= Time.deltaTime;
