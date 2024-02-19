@@ -5,6 +5,7 @@ using UnityEngine;
 public class GoThroughPannel : MonoBehaviour
 {
     public GameObject targetObject;
+    public float fallYSpeedThreshold = -0.15f;
      
     // Start is called before the first frame update
     void Start()
@@ -33,9 +34,11 @@ public class GoThroughPannel : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            Debug.Log("Trigger Enter");
+            // Debug.Log("Trigger Enter");
             Rigidbody2D playerRigidbody = other.GetComponent<Rigidbody2D>();
-            if (playerRigidbody.velocity.y < -0.1)
+            Debug.Log(playerRigidbody.velocity.y.ToString());
+
+            if (playerRigidbody.velocity.y < fallYSpeedThreshold)
             {
                 Debug.Log("Player falls, collision ON");
                 targetObject.layer = LayerMask.NameToLayer("Ground");
