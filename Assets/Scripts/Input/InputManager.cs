@@ -15,6 +15,8 @@ public class InputManager : MonoBehaviour
     private bool jumpPressed = false;
     private bool interactPressed = false;
     private bool submitPressed = false;
+    private bool upPressed = false;
+    private bool downPressed = false;
 
     private static InputManager instance;
 
@@ -85,6 +87,33 @@ public class InputManager : MonoBehaviour
         } 
     }
 
+    public void UpPressed(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            Debug.Log("UpPressed->performed");
+            upPressed = true;
+        }
+        else if (context.canceled)
+        {
+            Debug.Log("UpPressed->canceled");
+            upPressed = false;
+        } 
+    }
+    public void DownPressed(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            Debug.Log("DownPressed->performed");
+            downPressed = true;
+        }
+        else if (context.canceled)
+        {
+            Debug.Log("DownPressed->canceled");
+            downPressed = false;
+        } 
+    }
+
     public Vector2 GetMoveDirection() 
     {
         return moveDirection;
@@ -112,6 +141,20 @@ public class InputManager : MonoBehaviour
     {
         bool result = submitPressed;
         submitPressed = false;
+        return result;
+    }
+
+    public bool GetUpPressed()
+    {
+        bool result = upPressed;
+        upPressed = false;
+        return result;
+    }
+
+    public bool GetDownPressed()
+    {
+        bool result = downPressed;
+        downPressed = false;
         return result;
     }
 

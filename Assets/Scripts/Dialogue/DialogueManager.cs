@@ -5,6 +5,9 @@ using TMPro;
 // uning Ink.Runtime;
 using UnityEngine.EventSystems;
 using Ink.Runtime;
+using System.Linq;
+using Unity.VisualScripting;
+using UnityEngine.UI;
 
 public class DialogueManager : MonoBehaviour
 {
@@ -25,6 +28,13 @@ public class DialogueManager : MonoBehaviour
     [Header("Choices UI")]
     [SerializeField] private GameObject[] choices;
     private TextMeshProUGUI[] choicesText;
+    private int selectedChoice = 0;
+
+    [Header("Choice and Continue Buttons")]
+    public Sprite highlightedSprite;
+    public Color highlightedColor;
+    private Sprite normalSprite;
+    private Color normalColor;
 
     // [Header("Audio")]
     // [SerializeField] private DialogueAudioInfoSO defaultAudioInfo;
@@ -89,6 +99,14 @@ public class DialogueManager : MonoBehaviour
         }
 
         InitializeAudioInfoDictionary();
+        SaveButtonConditions();
+    }
+
+    private void SaveButtonConditions()
+    {
+        // normalSprite = new Sprite("default");
+        normalSprite = continueIcon.GetComponent<Image>().sprite;
+        normalColor = continueIcon.GetComponent<Button>().colors.normalColor;
     }
 
     private void InitializeAudioInfoDictionary() 
@@ -125,12 +143,40 @@ public class DialogueManager : MonoBehaviour
 
         // handle continuing to the next line in the dialogue when submit is pressed
         // NOTE: The 'currentStory.currentChoiecs.Count == 0' part was to fix a bug after the Youtube video was made
-        if (canContinueToNextLine 
-            && currentStory.currentChoices.Count == 0 
-            && InputManager.GetInstance().GetSubmitPressed())
+        if (canContinueToNextLine)
         {
-            ContinueStory();
+            if (InputManager.GetInstance().GetSubmitPressed())
+            {
+                Debug.Log("DM: Submit");
+                Continue();
+            }
+            else if (InputManager.GetInstance().GetUpPressed())
+            {
+                Debug.Log("DM: Up");
+                SelectPreviousChoice();
+            }
+            else if (InputManager.GetInstance().GetDownPressed())
+            {
+                Debug.Log("DM: Down");
+                SelectNextChoice();
+            }
         }
+    }
+
+    public void Continue()
+    {
+        if (canContinueToNextLine)
+        {
+            if (currentStory.currentChoices.Count == 0)
+            {
+                ContinueStory();
+            }
+            else
+            {
+                MakeSelectedChoice();
+            }
+        }
+
     }
 
     public void EnterDialogueMode(TextAsset inkJSON, Animator emoteAnimator) 
@@ -356,6 +402,7 @@ public class DialogueManager : MonoBehaviour
         // enable and initialize the choices up to the amount of choices for this line of dialogue
         foreach(Choice choice in currentChoices) 
         {
+            continueIcon.gameObject.SetActive(false);
             choices[index].gameObject.SetActive(true);
             choicesText[index].text = choice.text;
             index++;
@@ -364,18 +411,30 @@ public class DialogueManager : MonoBehaviour
         for (int i = index; i < choices.Length; i++) 
         {
             choices[i].gameObject.SetActive(false);
+            
         }
 
-        StartCoroutine(SelectFirstChoice());
+        // StartCoroutine(SelectFirstChoice());
+        UpdateDisplayChoices();
     }
 
-    private IEnumerator SelectFirstChoice() 
+    private void SelectFirstChoice() 
+    {
+        HighlightChoice(0);
+    }
+
+    private void SelectChoice(int choiceIndex) 
     {
         // Event System requires we clear it first, then wait
         // for at least one frame before we set the current selected object.
-        EventSystem.current.SetSelectedGameObject(null);
-        yield return new WaitForEndOfFrame();
-        EventSystem.current.SetSelectedGameObject(choices[0].gameObject);
+        Debug.Log("SelectChoice");
+        HighlightChoice(choiceIndex);
+    }
+
+    private void SelectContinue() 
+    {
+
+        HighlightContinue();
     }
 
     public void MakeChoice(int choiceIndex)
@@ -386,6 +445,19 @@ public class DialogueManager : MonoBehaviour
             // NOTE: The below two lines were added to fix a bug after the Youtube video was made
             InputManager.GetInstance().RegisterSubmitPressed(); // this is specific to my InputManager script
             ContinueStory();
+        }
+    }
+
+    public void MakeSelectedChoice()
+    {
+        MakeChoice(selectedChoice);
+    }
+
+    public void SetSelectedChoice(int choiceIndex)
+    {
+        if (choiceIndex >=0 && choiceIndex < choices.Length)
+        {
+            selectedChoice = choiceIndex;
         }
     }
 
@@ -407,4 +479,103 @@ public class DialogueManager : MonoBehaviour
         dialogueVariables.SaveVariables();
     }
 
+    public void UpdateDisplayChoices()
+    {
+        Debug.Log("UpdateDisplayChoices");
+        if (HasActiveChoices())
+        {
+            SelectChoice(selectedChoice);
+        }
+        else
+        {
+            SelectContinue();
+        }
+        
+    }
+
+    private List<GameObject> GetActiveChoices()
+    {
+        List<GameObject> activeChoices = new List<GameObject>();
+        foreach(GameObject choice in choices)
+        {
+            if (choice.gameObject.activeSelf)
+            {
+                activeChoices.Add(choice);
+            }
+        }
+        return activeChoices;
+    }
+
+    private bool HasActiveChoices()
+    {
+        bool hasActiveChoices = false;
+        foreach(GameObject choice in choices)
+        {
+            if (choice.gameObject.activeSelf)
+            {
+                hasActiveChoices = true;
+            }
+        }
+        return hasActiveChoices;
+    }
+
+    private ColorBlock ChangeButtonColor(GameObject button, Color color)
+    {
+        ColorBlock colorBlock = new ColorBlock();
+        colorBlock = button.GetComponent<Button>().colors;
+        colorBlock.normalColor = color;
+        return colorBlock;
+    }
+
+    private void RemoveAllHighlights()
+    {
+        Debug.Log("RemoveAllHighlights");
+        foreach (GameObject chioceButton in choices)
+        {
+            chioceButton.GetComponent<Image>().sprite = normalSprite;
+            chioceButton.GetComponent<Button>().colors = ChangeButtonColor(chioceButton, normalColor);
+
+        }
+        continueIcon.GetComponent<Image>().sprite = normalSprite;
+        continueIcon.GetComponent<Button>().colors = ChangeButtonColor(continueIcon, normalColor);
+    }
+
+    public void HighlightChoice(int choiceButtonIndex)
+    {
+
+        RemoveAllHighlights();
+        Image image = choices[choiceButtonIndex].GetComponent<Image>();
+        image.sprite = highlightedSprite;
+        choices[choiceButtonIndex].GetComponent<Button>().colors = ChangeButtonColor(
+            choices[choiceButtonIndex], 
+            highlightedColor
+            );
+            
+    }
+
+    public void HighlightContinue()
+    {
+        RemoveAllHighlights();
+        continueIcon.GetComponent<Image>().sprite = highlightedSprite;
+        continueIcon.GetComponent<Button>().colors = ChangeButtonColor(continueIcon, highlightedColor);
+    }
+
+    public void SelectNextChoice()
+    {
+        if (dialogueIsPlaying && canContinueToNextLine)
+        {
+            Debug.Log("SelectNextChoice");
+            selectedChoice = Mathf.Clamp(selectedChoice + 1, 0, Mathf.Max(currentStory.currentChoices.Count - 1, 0));
+            UpdateDisplayChoices();
+        }
+
+    }
+
+    public void SelectPreviousChoice()
+    {
+        Debug.Log("SelectPreviousChoice");
+        selectedChoice = Mathf.Clamp(selectedChoice - 1, 0, Mathf.Max(currentStory.currentChoices.Count - 1, 0));
+        UpdateDisplayChoices();
+    }
 }
+
