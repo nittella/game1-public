@@ -196,6 +196,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: GarbageContainerFull_v2 Variant
       objectReference: {fileID: 0}
+    - target: {fileID: 6866293626197675026, guid: 01fb20853b041c146a7829a5f70196d7, type: 3}
+      propertyPath: m_SortingOrder
+      value: -5
+      objectReference: {fileID: 0}
     - target: {fileID: 8264755703935872362, guid: 01fb20853b041c146a7829a5f70196d7, type: 3}
       propertyPath: m_LocalPosition.x
       value: 147.22
