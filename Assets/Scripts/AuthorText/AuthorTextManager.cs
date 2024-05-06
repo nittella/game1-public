@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Ink.Runtime;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -71,8 +72,14 @@ public class AuthorTextManager : MonoBehaviour
         }
     }
 
-        public void EnterPlayMode(TextAsset JSON) 
+    public void EnterPlayMode(TextAsset JSON) 
     {
+        // foreach (string elem in JSON.text.ToString().Split("<br>"))
+        // {
+        //     Story story = new(elem);
+        //     Debug.Log(elem);
+        //     stories.Add(story);
+        // }
         currentStory = new Story(JSON.text);
         textIsPlaying = true;
         authorPanel.SetActive(true);
@@ -139,44 +146,44 @@ public class AuthorTextManager : MonoBehaviour
         }
     }
 
-    private IEnumerator DisplayLine(string line) 
+    private IEnumerator DisplayLine(string lines) 
     {
-        // set the text to the full line, but set the visible characters to 0
-        authorText.text = line;
-        authorText.maxVisibleCharacters = 0;
-
-        canContinueToNextLine = false;
-
-        bool isAddingRichTextTag = false;
-
-        // display each letter one at a time
-        foreach (char letter in line.ToCharArray())
+        foreach (string line in lines.Split("<br>"))
         {
-            // if the submit button is pressed, finish up displaying the line right away
-            if (InputManager.GetInstance().GetSubmitPressed()) 
-            {
-                authorText.maxVisibleCharacters = line.Length;
-                break;
-            }
+        // set the text to the full line, but set the visible characters to 0
+            authorText.text = line;
+            authorText.maxVisibleCharacters = 0;
 
-            // check for rich text tag, if found, add it without waiting
-            if (letter == '<' || isAddingRichTextTag) 
+            canContinueToNextLine = false;
+
+            bool isAddingRichTextTag = false;
+            string richTextTag = "";
+
+            // display each letter one at a time
+            foreach (char letter in line.ToCharArray())
             {
-                isAddingRichTextTag = true;
-                if (letter == '>')
-                {
-                    isAddingRichTextTag = false;
+                    if (letter == '<' || isAddingRichTextTag) 
+                    {
+                        isAddingRichTextTag = true;
+                        richTextTag += letter.ToString();
+                        
+                        if (letter == '>')
+                        {
+                            isAddingRichTextTag = false;
+                        }
+                    }
+                    // if not rich text, add the next letter and wait a small time
+                    else 
+                    {
+                        authorText.maxVisibleCharacters++;
+                        yield return new WaitForSeconds(typingSpeed);
+                    }
                 }
-            }
-            // if not rich text, add the next letter and wait a small time
-            else 
-            {
-                authorText.maxVisibleCharacters++;
-                yield return new WaitForSeconds(typingSpeed);
-            }
+                 yield return new WaitForSeconds(1.0f);
+                canContinueToNextLine = true;
         }
-
-        canContinueToNextLine = true;
     }
+
+
 
 }

@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
+    public bool stopMovement=false;
     public float moveSpeed;
     public Rigidbody2D theRB;
     public float jumpForce;
@@ -35,6 +36,11 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         if (Time.timeScale <= 0f)
+        {
+            return;
+        }
+
+        if (stopMovement)
         {
             return;
         }

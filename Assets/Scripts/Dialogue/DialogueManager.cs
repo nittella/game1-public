@@ -11,6 +11,8 @@ using UnityEngine.UI;
 
 public class DialogueManager : MonoBehaviour
 {
+    [SerializeField] private PlayerController playerController;
+
     [Header("Params")]
     [SerializeField] private float typingSpeed = 0.04f;
 
@@ -21,7 +23,8 @@ public class DialogueManager : MonoBehaviour
     [SerializeField] private GameObject dialoguePanel;
     [SerializeField] private GameObject continueIcon;
     [SerializeField] private TextMeshProUGUI dialogueText;
-    [SerializeField] private TextMeshProUGUI displayNameText;
+    [SerializeField] private TextMeshProUGUI realNameText;
+    [SerializeField] private TextMeshProUGUI fantasyNameText;
     [SerializeField] private Animator portraitAnimator;
     private Animator layoutAnimator;
 
@@ -35,6 +38,8 @@ public class DialogueManager : MonoBehaviour
     public Color highlightedColor;
     private Sprite normalSprite;
     private Color normalColor;
+
+
 
     // [Header("Audio")]
     // [SerializeField] private DialogueAudioInfoSO defaultAudioInfo;
@@ -53,7 +58,8 @@ public class DialogueManager : MonoBehaviour
 
     private static DialogueManager instance;
 
-    private const string SPEAKER_TAG = "speaker";
+    private const string RNAME_TAG = "rname";
+    private const string FNAME_TAG = "fname";
     private const string PORTRAIT_TAG = "portrait";
     private const string LAYOUT_TAG = "layout";
     private const string AUDIO_TAG = "audio";
@@ -181,6 +187,7 @@ public class DialogueManager : MonoBehaviour
 
     public void EnterDialogueMode(TextAsset inkJSON, Animator emoteAnimator) 
     {
+        playerController.stopMovement = true;
         currentStory = new Story(inkJSON.text);
         dialogueIsPlaying = true;
         dialoguePanel.SetActive(true);
@@ -189,7 +196,8 @@ public class DialogueManager : MonoBehaviour
         inkExternalFunctions.Bind(currentStory, emoteAnimator);
 
         // reset portrait, layout, and speaker
-        displayNameText.text = "???";
+        realNameText.text = "???";
+        fantasyNameText.text = "???";
         portraitAnimator.Play("default");
         layoutAnimator.Play("right");
 
@@ -198,11 +206,13 @@ public class DialogueManager : MonoBehaviour
 
     private IEnumerator ExitDialogueMode() 
     {
+
         yield return new WaitForSeconds(0.2f);
 
         dialogueVariables.StopListening(currentStory);
         inkExternalFunctions.Unbind(currentStory);
 
+        playerController.stopMovement = false;
         dialogueIsPlaying = false;
         dialoguePanel.SetActive(false);
         dialogueText.text = "";
@@ -368,8 +378,11 @@ public class DialogueManager : MonoBehaviour
             // handle the tag
             switch (tagKey) 
             {
-                case SPEAKER_TAG:
-                    displayNameText.text = tagValue;
+                case FNAME_TAG:
+                    fantasyNameText.text = tagValue;
+                    break;
+                case RNAME_TAG:
+                    realNameText.text = tagValue;
                     break;
                 case PORTRAIT_TAG:
                     portraitAnimator.Play(tagValue);

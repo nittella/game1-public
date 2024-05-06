@@ -8,11 +8,13 @@ public class InkExternalFunctions
     public void Bind(Story story, Animator emoteAnimator)
     {
         story.BindExternalFunction("playEmote", (string emoteName) => PlayEmote(emoteName, emoteAnimator));
+        story.BindExternalFunction("openShop", OpenShop);
     }
 
     public void Unbind(Story story) 
     {
         story.UnbindExternalFunction("playEmote");
+        story.UnbindExternalFunction("openShop");
     }
 
     public void PlayEmote(string emoteName, Animator emoteAnimator)
@@ -26,6 +28,11 @@ public class InkExternalFunctions
             Debug.LogWarning("Tried to play emote, but emote animator was "
                 + "not initialized when entering dialogue mode.");
         }
+    }
+
+    public void OpenShop()
+    {
+        Debug.Log("Shop is opened");
     }
     
 }
