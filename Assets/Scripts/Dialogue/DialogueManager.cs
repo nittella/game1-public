@@ -187,6 +187,7 @@ public class DialogueManager : MonoBehaviour
 
     public void EnterDialogueMode(TextAsset inkJSON, Animator emoteAnimator) 
     {
+        MenuManager.GetInstance().canBeShown = false;
         playerController.stopMovement = true;
         currentStory = new Story(inkJSON.text);
         dialogueIsPlaying = true;
@@ -208,6 +209,8 @@ public class DialogueManager : MonoBehaviour
     {
 
         yield return new WaitForSeconds(0.2f);
+
+        MenuManager.GetInstance().canBeShown = true;
 
         dialogueVariables.StopListening(currentStory);
         inkExternalFunctions.Unbind(currentStory);

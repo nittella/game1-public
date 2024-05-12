@@ -9,6 +9,7 @@ public class InkExternalFunctions
     {
         story.BindExternalFunction("playEmote", (string emoteName) => PlayEmote(emoteName, emoteAnimator));
         story.BindExternalFunction("openShop", OpenShop);
+        story.BindExternalFunction("takeQuest", (string questId) => TakeQuest(questId));
     }
 
     public void Unbind(Story story) 
@@ -33,6 +34,12 @@ public class InkExternalFunctions
     public void OpenShop()
     {
         Debug.Log("Shop is opened");
+    }
+
+    public void TakeQuest(string questId)
+    {
+        GameManager.instance.TakeQuest(questId);
+        Debug.Log("Quest " + questId + " has been taken");
     }
     
 }

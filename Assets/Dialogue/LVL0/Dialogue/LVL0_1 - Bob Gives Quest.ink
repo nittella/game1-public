@@ -30,8 +30,10 @@ Me, mate, I'm GOOD! I've got me ol' faithful medicine! #fname:Wandering Merchant
 No bloody virus gonna mess with me, not when I got the spirit to fend it off! #fname:Wandering Merchant #rname:Hobo Bob #portrait:DialoguePanel_HoboBob
 Speaking of spirits, lucky ol' Davy in the next borough owes me a bottle. Gambled it away in a game of cards. #fname:Wandering Merchant #rname:Hobo Bob #portrait:DialoguePanel_HoboBob
 I need another drink, runt. Would you mind fetching it for me?  #fname:Wandering Merchant #rname:Hobo Bob #portrait:DialoguePanel_HoboBob
+
 + [Gladly shall I undertake this quest]
-    Thanks, bro  #fname:Wandering Merchant #rname:Hobo Bob #portrait:DialoguePanel_HoboBob
+~takeQuest("bobs_drink")    
+Thanks, bro  #fname:Wandering Merchant #rname:Hobo Bob #portrait:DialoguePanel_HoboBob
     -> normal_mode
     
 ===normal_mode===
