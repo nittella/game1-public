@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Ink.Parsed;
 using TMPro;
 using UnityEngine;
 
@@ -9,6 +10,8 @@ public class MenuManager : MonoBehaviour
     public bool canBeShown = true;
     [SerializeField] private GameObject menuPanel;
 
+    public string selectedQuestId;
+    public string lastSelectedQuestId;
 
     [Header("Journal UI")]
     [SerializeField] private GameObject journalPanel;
@@ -59,30 +62,117 @@ public class MenuManager : MonoBehaviour
         {
             CloseMenu();
         } else 
-        {
+        {   
+            Time.timeScale = 0;
+            UpdateInProgressQuestList();
+            UpdateDoneQuestList();
+
+            UpdateSelectedQuestId();
+            UpdateActiveQuestPanel();
+
             menuPanel.gameObject.SetActive(true);
             mapPanel.gameObject.SetActive(false);
             journalPanel.gameObject.SetActive(true);
         }
     }
 
+    private void UpdateSelectedQuestId()
+    {
+        if (lastSelectedQuestId != "")
+        {
+            selectedQuestId = lastSelectedQuestId;
+        }
+        else if (GameManager.GetInstance().GetInProgressQuests().Count > 0)
+        {
+            selectedQuestId = GameManager.GetInstance().GetInProgressQuests()[0].GetId();
+            lastSelectedQuestId = selectedQuestId;
+        }
+        else if (GameManager.GetInstance().GetDoneQuests().Count > 0)
+        {
+            selectedQuestId = GameManager.GetInstance().GetDoneQuests()[0].GetId();
+            lastSelectedQuestId = selectedQuestId;
+        } else 
+        {
+            selectedQuestId = "";
+            lastSelectedQuestId = selectedQuestId;
+        }
+    }
+    public void UpdateActiveQuestPanel()
+    {
+        Quest quest = GameManager.GetInstance().Find(selectedQuestId);
+        if (quest != default(Quest))
+        {
+            activeQuestTitle.text = quest.GetTitle();
+            activeQuestDescription.text = quest.GetDescription();
+        }
+        else {
+            activeQuestTitle.text = "???";
+            activeQuestDescription.text = "-";
+        }
+    }
+
     private void UpdateInProgressQuestList()
     {
         int cnt = 0;
-        Quest[] inProgressQuests = GameManager.GetInstance().GetInProgressQuests();
+        List<Quest> inProgressQuests = GameManager.GetInstance().GetInProgressQuests();
         foreach (GameObject title in inProgressTitles)
         {
-            if (cnt < inProgressQuests.Length)
+            if (cnt < inProgressQuests.Count)
             {
                 title.gameObject.SetActive(true);
-                title.gameObject.GetComponent<TextMeshProUGUI>().SetText(inProgressQuests[0].GetTitle());
+                title.gameObject.GetComponentInChildren<TextMeshProUGUI>().SetText(inProgressQuests[cnt].GetTitle());
             }
             else 
             {
                 title.gameObject.SetActive(false);
             }
+            cnt += 1;
             
         }
+    }
+
+    private void UpdateDoneQuestList()
+    {
+        int cnt = 0;
+        List<Quest> doneQuests = GameManager.GetInstance().GetDoneQuests();
+        foreach (GameObject title in doneTitles)
+        {
+            if (cnt < doneQuests.Count)
+            {
+                title.gameObject.SetActive(true);
+                title.gameObject.GetComponentInChildren<TextMeshProUGUI>().SetText(doneQuests[cnt].GetTitle());
+            }
+            else 
+            {
+                title.gameObject.SetActive(false);
+            }
+            cnt += 1;
+        }
+    }
+
+    public void SelectActiveInProgressQuest(int position)
+    {
+        if (GameManager.GetInstance().GetInProgressQuests().Count > position)
+        {
+            selectedQuestId = GameManager.GetInstance().GetInProgressQuests()[position].GetId();
+            lastSelectedQuestId = selectedQuestId;
+            UpdateActiveQuestPanel();
+            return;
+        }
+        Debug.LogError("Quest not found");
+    }
+    
+    public void SelectActiveDoneQuest(int position)
+    {
+
+        if (GameManager.GetInstance().GetDoneQuests().Count > position)
+        {
+            selectedQuestId = GameManager.GetInstance().GetDoneQuests()[position].GetId();
+            lastSelectedQuestId = selectedQuestId;
+            UpdateActiveQuestPanel();
+            return;
+        }
+        Debug.LogError("Quest not found");
     }
 
     public void DisplayMap()
@@ -96,6 +186,7 @@ public class MenuManager : MonoBehaviour
             CloseMenu();
         } else 
         {
+            Time.timeScale = 0;
             menuPanel.gameObject.SetActive(true);
             journalPanel.gameObject.SetActive(false);
             mapPanel.gameObject.SetActive(true);
@@ -104,6 +195,9 @@ public class MenuManager : MonoBehaviour
 
     public void CloseMenu()
     {
+        Time.timeScale = 1;
         menuPanel.gameObject.SetActive(false);
     }
+
+    
 }

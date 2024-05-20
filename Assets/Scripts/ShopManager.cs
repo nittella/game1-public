@@ -1,0 +1,183 @@
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
+using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class ShopManager : MonoBehaviour
+{
+    [Header("UI - Shop Panel")]
+    [SerializeField] private GameObject shopPanel;
+    [SerializeField] private ShopItemButton[] cells;
+    [SerializeField] private Sprite emptyCellSprite;
+
+    [Header("UI - Modal")]
+    [SerializeField] private GameObject modalPanel;
+    [SerializeField] private GameObject quantityPanel;
+    [SerializeField] private Image itemIcon;
+    [SerializeField] private TextMeshProUGUI itemTitle;
+    [SerializeField] private Slider quantitySlider;
+    [SerializeField] private TextMeshProUGUI quantityMaxAmount;
+    [SerializeField] private TextMeshProUGUI quantitySelectedAmount;
+    [SerializeField] private TextMeshProUGUI priceText;
+
+
+    
+    [Header("Data")]
+    [SerializeField] private ShopItem[] items;
+
+    private int selectedItemId;
+    private int selectedQuantity = 0;
+
+    private static ShopManager instance;
+
+        private void Awake() 
+    {
+        if (instance != null)
+        {
+            Debug.LogWarning("Found more than one Menu Manager in the scene");
+        }
+        instance = this;
+    }
+
+    public static ShopManager GetInstance()
+    {
+        return instance;
+    }
+
+    // Start is called before the first frame update
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+
+    public void DisplayShop()
+    {
+        shopPanel.gameObject.SetActive(true);
+        int cnt = 0;
+        List<ShopItem> itemsForSale = GetForSaleItems();
+
+        modalPanel.gameObject.SetActive(false);
+
+        foreach (ShopItemButton cell in cells)
+        {
+            cell.isEmpty = true;
+            if (cnt < itemsForSale.Count)
+            {
+                cell.gameObject.GetComponent<Image>().sprite = itemsForSale[cnt].GetSprite();
+                cell.title = itemsForSale[cnt].GetTitle();
+                cell.description = itemsForSale[cnt].GetDescription();
+
+                cell.pricePanel.gameObject.SetActive(true);
+                cell.priceText.text = itemsForSale[cnt].price.ToString();
+
+                if (items[cnt].quantity > 1)
+                {
+                    cell.quantityPanel.gameObject.SetActive(true);
+                    cell.quantityText.text = itemsForSale[cnt].quantity.ToString();
+                }
+                else 
+                {
+                    cell.quantityPanel.gameObject.SetActive(false);
+                }
+                
+                cell.isEmpty = false;
+            }
+            else 
+            {
+                cell.gameObject.GetComponent<Image>().sprite = emptyCellSprite;
+                cell.quantityPanel.gameObject.SetActive(false);
+                cell.pricePanel.gameObject.SetActive(false);
+                cell.isEmpty = true;
+            }
+            cnt += 1;
+        }
+    }
+
+    public void CloseShop()
+    {
+        shopPanel.gameObject.SetActive(false);
+    }
+
+    public void CloseBuyItemModal()
+    {
+        modalPanel.gameObject.SetActive(false);
+    }
+
+    private List<ShopItem> GetForSaleItems()
+    {
+        List<ShopItem> result = new();
+        foreach (ShopItem item in items)
+        {
+            if (item.IsForSale())
+            {
+                result.Add(item);
+            }
+            
+        }
+        return result;
+    }
+
+    public void DisplayBuyItemModal(int itemId)
+    {
+        if (itemId < 0 | itemId >= GetForSaleItems().Count)
+        {
+            return;
+        }
+        ShopItem targetItem = GetForSaleItems()[itemId];
+        selectedItemId = itemId;
+        selectedQuantity = targetItem.quantity;
+
+        itemIcon.sprite = targetItem.GetSprite();
+        itemTitle.text = targetItem.GetTitle();
+        priceText.text = (targetItem.price * targetItem.quantity).ToString();
+
+        if (targetItem.quantity > 1)
+        {
+            quantitySlider.maxValue = targetItem.quantity;
+            quantitySlider.minValue = 1;
+            quantitySlider.value = targetItem.quantity;
+            quantityMaxAmount.text = targetItem.quantity.ToString();
+            quantitySelectedAmount.text = targetItem.quantity.ToString();
+            quantityPanel.gameObject.SetActive(true);
+        } else
+        {
+            quantityPanel.gameObject.SetActive(false);
+        }
+
+        modalPanel.gameObject.SetActive(true);
+    }
+
+    public void UpdateModalQuantityPanel()
+    {
+        if (selectedItemId < 0 | selectedItemId >= GetForSaleItems().Count)
+        {
+            return;
+        }
+        ShopItem targetItem = GetForSaleItems()[selectedItemId];
+
+        selectedQuantity = Mathf.Clamp(Mathf.RoundToInt(quantitySlider.value), 1, targetItem.quantity);
+        quantitySelectedAmount.text = selectedQuantity.ToString();
+        priceText.text = (targetItem.price * selectedQuantity).ToString();
+    }
+
+    public void BuySelectedItem()
+    {
+        if (selectedItemId < 0 | selectedItemId >= GetForSaleItems().Count)
+        {
+            modalPanel.gameObject.SetActive(false);
+            Debug.LogError("ShopManager: No such Item to buy");
+            return;
+        }
+        ShopItem targetItem = GetForSaleItems()[selectedItemId];
+        Debug.Log("Bought " + selectedQuantity.ToString() + "x " + targetItem.GetTitle());
+        modalPanel.gameObject.SetActive(false);
+    }
+}

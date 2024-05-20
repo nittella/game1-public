@@ -3,14 +3,13 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics.Tracing;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
     public static GameManager instance;
     public Quest[] init_quests;
-
-    
  
     // Start is called before the first frame update
     void Start()
@@ -50,7 +49,7 @@ public class GameManager : MonoBehaviour
         
     }
 
-    private Quest Find(string questId)
+    public Quest Find(string questId)
     {
         foreach (Quest quest in init_quests)
         {
@@ -59,7 +58,7 @@ public class GameManager : MonoBehaviour
                 return quest;
             }
         }
-        return new Quest();
+        return default(Quest);
     }
 
     public void TakeQuest(string questId)
@@ -68,14 +67,32 @@ public class GameManager : MonoBehaviour
         Debug.Log("Quest has been taken");
     }
 
-    public Quest[] GetInProgressQuests()
+    public List<Quest> GetInProgressQuests()
     {
-        return init_quests;
+        List<Quest> result = new();
+        foreach (Quest quest in init_quests)
+        {
+            if (quest.IsTaken())
+            {
+                result.Add(quest);
+            }
+            
+        }
+        return result;
     }
 
-    public Quest[] GetDoneQuests()
+    public List<Quest> GetDoneQuests()
     {
-        return init_quests;
+        List<Quest> result = new();
+        foreach (Quest quest in init_quests)
+        {
+            if (quest.IsDone())
+            {
+                result.Add(quest);
+            }
+            
+        }
+        return result;
     }
 
 }

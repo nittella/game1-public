@@ -33,7 +33,7 @@ public class InkExternalFunctions
 
     public void OpenShop()
     {
-        Debug.Log("Shop is opened");
+        ShopManager.GetInstance().DisplayShop();
     }
 
     public void TakeQuest(string questId)
