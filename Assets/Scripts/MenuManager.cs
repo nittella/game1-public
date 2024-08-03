@@ -99,7 +99,7 @@ public class MenuManager : MonoBehaviour
     }
     public void UpdateActiveQuestPanel()
     {
-        Quest quest = GameManager.GetInstance().Find(selectedQuestId);
+        Quest quest = GameManager.GetInstance().FindQuest(selectedQuestId);
         if (quest != default(Quest))
         {
             activeQuestTitle.text = quest.GetTitle();

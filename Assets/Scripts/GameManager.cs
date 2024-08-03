@@ -10,7 +10,11 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager instance;
     public Quest[] init_quests;
- 
+
+    public ItemTemplate[] itemTemplates;
+
+    public AbilityTemplate[] abilityTemplates;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -49,7 +53,7 @@ public class GameManager : MonoBehaviour
         
     }
 
-    public Quest Find(string questId)
+    public Quest FindQuest(string questId)
     {
         foreach (Quest quest in init_quests)
         {
@@ -63,7 +67,7 @@ public class GameManager : MonoBehaviour
 
     public void TakeQuest(string questId)
     {
-        Find(questId).Take();
+        FindQuest(questId).Take();
         Debug.Log("Quest has been taken");
     }
 
@@ -93,6 +97,30 @@ public class GameManager : MonoBehaviour
             
         }
         return result;
+    }
+
+    public ItemTemplate FindItemTemplate(string itemTemplateId)
+    {
+        foreach (ItemTemplate itemTemplate in itemTemplates)
+        {
+            if (itemTemplate.GetId() == itemTemplateId)
+            {
+                return itemTemplate;
+            }
+        }
+        return default(ItemTemplate);
+    }
+
+    public AbilityTemplate FindAbilityTemplate(string abilityTemplateId)
+    {
+        foreach (AbilityTemplate abilityTemplate in abilityTemplates)
+        {
+            if (abilityTemplate.GetId() == abilityTemplateId)
+            {
+                return abilityTemplate;
+            }
+        }
+        return default(AbilityTemplate);
     }
 
 }

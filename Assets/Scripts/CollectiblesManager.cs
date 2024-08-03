@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -11,6 +12,11 @@ public class CollectiblesManager : MonoBehaviour
     void Awake()
     {
         instance = this;
+    }
+
+    public static CollectiblesManager GetInstance()
+    {
+        return instance;
     }
 
     void Start()
@@ -27,4 +33,17 @@ public class CollectiblesManager : MonoBehaviour
 
         UIController.instance.UpdateCollectiblesDisplay(amount);
     }
+
+    public void RemoveCollectible(int amountToRemove)
+    {
+        if (amountToRemove >= 0)
+        {
+            amount -= amountToRemove;
+        }
+        amount = Math.Max(amount, 0);
+
+        UIController.instance.UpdateCollectiblesDisplay(amount);
+    }
+
+
 }

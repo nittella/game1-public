@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -78,7 +79,7 @@ public class ShopManager : MonoBehaviour
                 cell.pricePanel.gameObject.SetActive(true);
                 cell.priceText.text = itemsForSale[cnt].price.ToString();
 
-                if (items[cnt].quantity > 1)
+                if (itemsForSale[cnt].quantity > 1)
                 {
                     cell.quantityPanel.gameObject.SetActive(true);
                     cell.quantityText.text = itemsForSale[cnt].quantity.ToString();
@@ -168,6 +169,18 @@ public class ShopManager : MonoBehaviour
         priceText.text = (targetItem.price * selectedQuantity).ToString();
     }
 
+    private void RemoveSelectedItem()
+    {
+        ShopItem targetItem = GetForSaleItems()[selectedItemId];
+        targetItem.quantity -= selectedQuantity;
+        targetItem.quantity = Math.Max(targetItem.quantity, 0);
+        if (targetItem.quantity == 0)
+        {
+            targetItem.status = ShopItemStatus.SOLD;
+        }
+        
+    }
+
     public void BuySelectedItem()
     {
         if (selectedItemId < 0 | selectedItemId >= GetForSaleItems().Count)
@@ -177,7 +190,37 @@ public class ShopManager : MonoBehaviour
             return;
         }
         ShopItem targetItem = GetForSaleItems()[selectedItemId];
-        Debug.Log("Bought " + selectedQuantity.ToString() + "x " + targetItem.GetTitle());
+
+        int totalPrice = selectedQuantity * targetItem.price;
+
+        if (targetItem.quantity >= selectedQuantity & CollectiblesManager.GetInstance().amount >= totalPrice)
+        {
+            // remove collectibles
+            CollectiblesManager.GetInstance().RemoveCollectible(totalPrice);
+
+            // remove from shop
+            RemoveSelectedItem();
+            DisplayShop();
+
+            // apply effects
+            if (targetItem.grantedType == ShopItemGrantsType.ABILITY)
+            {
+                PlayerInfo.GetInstance().AddAbilityById(targetItem.grantedItemOrAbilityId);
+            } else if (targetItem.grantedType == ShopItemGrantsType.ITEM)
+            {
+                for(int i = 0; i < selectedQuantity; i++)
+                {
+                    PlayerInfo.GetInstance().AddItemById(targetItem.grantedItemOrAbilityId);
+                }
+                
+            }
+
+            Debug.Log("Bought " + selectedQuantity.ToString() + "x " + targetItem.GetTitle());
+        }
+
+
+        
+        
         modalPanel.gameObject.SetActive(false);
     }
 }

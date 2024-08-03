@@ -12,6 +12,12 @@ public enum ShopItemStatus
     SOLD
 }
 
+public enum ShopItemGrantsType
+{
+    ABILITY,
+    ITEM
+}
+
 public class ShopItem : MonoBehaviour
 {    
     [TextArea(10,10)]
@@ -19,9 +25,15 @@ public class ShopItem : MonoBehaviour
     [TextArea(10,10)]
     [SerializeField] private string description;
     [SerializeField] private Sprite icon;
+
     public int quantity;
     public int price;
-    [SerializeField] private ShopItemStatus status;
+    [SerializeField] public ShopItemStatus status;
+
+    [Header("Grants")]
+    public ShopItemGrantsType grantedType;
+    public string grantedItemOrAbilityId;
+
 
     public Sprite GetSprite()
     {
