@@ -12,6 +12,7 @@ public class ItemTemplate : MonoBehaviour
     [TextArea(10,10)]
     [SerializeField] private string description;
     [SerializeField] private Sprite icon;
+    [SerializeField] private Effect effect;
 
     public string GetId()
     {
@@ -30,6 +31,10 @@ public class ItemTemplate : MonoBehaviour
     public string GetDescription()
     {
         return description;
+    }
+    public Effect GetEffect()
+    {
+        return effect;
     }
         void Start()
     {

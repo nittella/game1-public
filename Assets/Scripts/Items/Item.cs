@@ -18,6 +18,7 @@ public class Item : MonoBehaviour
     [TextArea(10,10)]
     [SerializeField] public string description;
     [SerializeField] public Sprite icon;
+    private Effect effect;
     
     public int quantity = 0;
 
@@ -42,6 +43,19 @@ public class Item : MonoBehaviour
         icon = template.GetSprite();
         status = ItemStatus.ACTIVE;
         quantity = 1;
+        effect = template.GetEffect();
+    }
 
+    public void ApplyEffect(GameObject source)
+    {
+        if (effect)
+        {
+
+            effect.Apply(source);
+        }
+        else {
+            Debug.Log(title + ": No effect");
+        }
+        // effect.Apply(gameObject);
     }
 }

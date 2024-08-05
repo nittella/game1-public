@@ -22,7 +22,7 @@ public class ShopManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI quantityMaxAmount;
     [SerializeField] private TextMeshProUGUI quantitySelectedAmount;
     [SerializeField] private TextMeshProUGUI priceText;
-
+    [SerializeField] private Button buyButton;
 
     
     [Header("Data")]
@@ -37,7 +37,7 @@ public class ShopManager : MonoBehaviour
     {
         if (instance != null)
         {
-            Debug.LogWarning("Found more than one Menu Manager in the scene");
+            Debug.LogWarning("Found more than one Shop Manager in the scene");
         }
         instance = this;
     }
@@ -138,7 +138,15 @@ public class ShopManager : MonoBehaviour
 
         itemIcon.sprite = targetItem.GetSprite();
         itemTitle.text = targetItem.GetTitle();
-        priceText.text = (targetItem.price * targetItem.quantity).ToString();
+        int totalPrice = targetItem.price * targetItem.quantity;
+        priceText.text = totalPrice.ToString();
+        priceText.color = Color.white;
+        buyButton.interactable = true;
+        if (totalPrice > CollectiblesManager.GetInstance().amount)
+        {
+            priceText.color = Color.red;
+            buyButton.interactable = false;        
+        }
 
         if (targetItem.quantity > 1)
         {
@@ -156,7 +164,7 @@ public class ShopManager : MonoBehaviour
         modalPanel.gameObject.SetActive(true);
     }
 
-    public void UpdateModalQuantityPanel()
+    public void UpdateModalPanel()
     {
         if (selectedItemId < 0 | selectedItemId >= GetForSaleItems().Count)
         {
@@ -166,7 +174,15 @@ public class ShopManager : MonoBehaviour
 
         selectedQuantity = Mathf.Clamp(Mathf.RoundToInt(quantitySlider.value), 1, targetItem.quantity);
         quantitySelectedAmount.text = selectedQuantity.ToString();
-        priceText.text = (targetItem.price * selectedQuantity).ToString();
+        int totalPrice = targetItem.price * selectedQuantity;
+        priceText.text = totalPrice.ToString();
+        priceText.color = Color.white;
+        buyButton.interactable = true;
+        if (totalPrice > CollectiblesManager.GetInstance().amount)
+        {
+            priceText.color = Color.red;
+            buyButton.interactable = false;
+        }
     }
 
     private void RemoveSelectedItem()
@@ -208,19 +224,9 @@ public class ShopManager : MonoBehaviour
                 PlayerInfo.GetInstance().AddAbilityById(targetItem.grantedItemOrAbilityId);
             } else if (targetItem.grantedType == ShopItemGrantsType.ITEM)
             {
-                for(int i = 0; i < selectedQuantity; i++)
-                {
-                    PlayerInfo.GetInstance().AddItemById(targetItem.grantedItemOrAbilityId);
-                }
-                
+                PlayerInfo.GetInstance().AddItemsById(targetItem.grantedItemOrAbilityId, selectedQuantity);
             }
-
-            Debug.Log("Bought " + selectedQuantity.ToString() + "x " + targetItem.GetTitle());
         }
-
-
-        
-        
         modalPanel.gameObject.SetActive(false);
     }
 }

@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
@@ -24,7 +25,7 @@ public class PlayerInfo : MonoBehaviour
     {
         if (instance != null)
         {
-            Debug.LogWarning("Found more than one Menu Manager in the scene");
+            Debug.LogWarning("Found more than one PlayerInfo in the scene");
         }
         instance = this;
     }
@@ -58,13 +59,14 @@ public class PlayerInfo : MonoBehaviour
                 AbilityTemplate template = GameManager.GetInstance().FindAbilityTemplate(abilityTemplateId);
                 ability.BuildFromTemplate(template);
                 UpdateAbilitiesPanel();
+                UserLogManager.GetInstance().Show("You learned " + template.GetTitle());
                 break;
             }
         }
 
     }
 
-    public void AddItemById(string itemTemplateId)
+    private void AddItemById(string itemTemplateId)
     {
         foreach (Item item in items)
         {
@@ -85,7 +87,22 @@ public class PlayerInfo : MonoBehaviour
                 return;
             }
         }
+    }
 
+    public void AddItemsById(string itemTemplateId, int quantity=1)
+    {
+        for(int i = 0; i < quantity; i++)
+        {
+            AddItemById(itemTemplateId);
+        }
+        if (quantity == 1)
+        {
+            UserLogManager.GetInstance().Show("+ " +  GameManager.GetInstance().FindItemTemplate(itemTemplateId).GetTitle());
+        }
+        else {
+            UserLogManager.GetInstance().Show("+ " + quantity.ToString() + " " +  GameManager.GetInstance().FindItemTemplate(itemTemplateId).GetTitle());
+        }
+        
     }
 
     public void UpdateAbilitiesPanel()
@@ -130,11 +147,44 @@ public void UpdateItemsPanel()
                     itemButton.description = items[i].description;
                     itemButton.title = items[i].title;
                     itemButton.isEmpty = false;
+                    int item_num = i;
+                    itemButton.onClick.AddListener(delegate {ApplyItemEffect(item_num); });
                     
                 }
             }
             i+=1;
         }
+    }
+
+    public void RemoveItemById(string itemTemplateId, int quantity=1)
+    {
+        if (quantity < 0)
+        {
+            return;
+        }
+        foreach (Item item in items)
+        {
+            if (item is not null & item.templateId == itemTemplateId){
+                item.quantity -= quantity;
+                if (item.quantity <= 0)
+                {
+                    item.quantity = 0;
+                    item.status = ItemStatus.EMPTY;
+                    item.templateId = "";
+                }
+
+                UpdateItemsPanel();
+                return;
+            }
+        }
+    }
+
+    public void ApplyItemEffect(int itemIndex)
+    {
+        Debug.Log("ApplyItemEffect: Item Index " + itemIndex.ToString());
+        items[itemIndex].ApplyEffect(gameObject);
+        RemoveItemById(items[itemIndex].templateId, 1);
+
     }
 
 

@@ -19,6 +19,7 @@ public class Ability : MonoBehaviour
     [TextArea(10,10)]
     [SerializeField] public string description;
     [SerializeField] public Sprite icon;
+    private Effect effect;
     // Start is called before the first frame update
     void Start()
     {
@@ -37,6 +38,11 @@ public class Ability : MonoBehaviour
         description = template.GetDescription();
         icon = template.GetSprite();
         status = AbilityStatus.INACTIVE;
+        effect = template.GetEffect();
 
+    }
+    public void ApplyEffect()
+    {
+        effect.Apply(gameObject);
     }
 }
