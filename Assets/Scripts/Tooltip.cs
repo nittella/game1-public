@@ -15,6 +15,23 @@ public class Tooltip : MonoBehaviour
     private RectTransform rect;
     public float offset = 10f;
 
+    private static Tooltip instance;
+
+    private void Awake() 
+    {
+        if (instance != null)
+        {
+            Debug.LogWarning("Found more than one Tooltip in the scene");
+        }
+        instance = this;
+    }
+
+    public static Tooltip GetInstance()
+    {
+        return instance;
+    }
+
+
     // Start is called before the first frame update
     void Start()
     {

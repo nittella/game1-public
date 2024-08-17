@@ -69,10 +69,10 @@ public class ShopManager : MonoBehaviour
 
         foreach (ShopItemButton cell in cells)
         {
-            cell.isEmpty = true;
             if (cnt < itemsForSale.Count)
             {
-                cell.gameObject.GetComponent<Image>().sprite = itemsForSale[cnt].GetSprite();
+                cell.SetContentStatus(true, itemsForSale[cnt].GetSprite());
+                // cell.gameObject.GetComponent<Image>().sprite = itemsForSale[cnt].GetSprite();
                 cell.title = itemsForSale[cnt].GetTitle();
                 cell.description = itemsForSale[cnt].GetDescription();
 
@@ -93,10 +93,9 @@ public class ShopManager : MonoBehaviour
             }
             else 
             {
-                cell.gameObject.GetComponent<Image>().sprite = emptyCellSprite;
+                cell.SetContentStatus(false);
                 cell.quantityPanel.gameObject.SetActive(false);
                 cell.pricePanel.gameObject.SetActive(false);
-                cell.isEmpty = true;
             }
             cnt += 1;
         }
@@ -128,6 +127,7 @@ public class ShopManager : MonoBehaviour
 
     public void DisplayBuyItemModal(int itemId)
     {
+        Debug.Log("ShopManager:DisplayBuyItemModal: itemId " + itemId.ToString());
         if (itemId < 0 | itemId >= GetForSaleItems().Count)
         {
             return;

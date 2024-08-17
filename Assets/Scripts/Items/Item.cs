@@ -5,13 +5,14 @@ using UnityEngine;
 public enum ItemStatus
 {
     EMPTY,
+    INACTIVE,
     ACTIVE
 }
 
 
 public class Item : MonoBehaviour
 {
-    public ItemStatus status = ItemStatus.EMPTY;
+    private ItemStatus status = ItemStatus.EMPTY;
 
     [TextArea(10,10)]
     [SerializeField] public string title;
@@ -35,13 +36,24 @@ public class Item : MonoBehaviour
         
     }
 
+    public ItemStatus GetStatus()
+    {
+        return status;
+    }
+
+    public void SetStatus(ItemStatus newStatus)
+    {
+        Debug.Log("Item:SetStatus: " + templateId + " " + status + "->"+ newStatus);
+        status = newStatus;
+    }
+
     public void BuildFromTemplate(ItemTemplate template)
     {
         templateId = template.GetId();
         title = template.GetTitle();
         description = template.GetDescription();
         icon = template.GetSprite();
-        status = ItemStatus.ACTIVE;
+        status = ItemStatus.INACTIVE;
         quantity = 1;
         effect = template.GetEffect();
     }
@@ -56,6 +68,5 @@ public class Item : MonoBehaviour
         else {
             Debug.Log(title + ": No effect");
         }
-        // effect.Apply(gameObject);
     }
 }

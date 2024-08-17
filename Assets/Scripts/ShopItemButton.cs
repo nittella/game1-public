@@ -26,38 +26,88 @@ public class ShopItemButtonEditor : Editor
     }
 }
 
+public enum ShopItemButtonAppearance
+{
+    NORMAL,
+    HIGHLIGHTED
+}
+
 public class ShopItemButton : Button
 {
     public bool isEmpty;
 
     [Header("UI")]
-    public Tooltip tooltip;
     public GameObject pricePanel;
     public TextMeshProUGUI priceText;
     public GameObject quantityPanel;
-    public TextMeshProUGUI quantityText;
+    public TextMeshProUGUI quantityText;    
+
+    [SerializeField] private Image backgroundImage;
+    [SerializeField] private Image mainImage;
+    [SerializeField] private Image frameImage;
+
+    [SerializeField] private Sprite defaultBackgroundSprite;
+    [SerializeField] private Color defaultBackgroundColor;
+    [SerializeField] private Sprite defaultFrameSprite;
+    [SerializeField] private Color defaultFrameColor;
+
+    [Header("UI - Highlighted")]
+    [SerializeField] private Color highlightedBackgroundColor;
+    [SerializeField] private Color highlightedFrameeColor;
+
+
 
     [Header("Data")]
     public string title;
     public string description;
+    public string contentId;
 
     public override void OnPointerEnter(PointerEventData eventData)
     {
         if (!isEmpty)
         {
-            tooltip.Display(title, description);
+            Tooltip.GetInstance().Display(title, description);
         }
     }
 
     public override void OnPointerExit(PointerEventData eventData)
     {
         // tooltip.gameObject.SetActive(false);
-        tooltip.IsActive = false;
+        Tooltip.GetInstance().IsActive = false;
     }
 
     // Update is called once per frame
     void Update()
     {
         
+    }
+
+    public void SetAppearence(ShopItemButtonAppearance appearance)
+    {
+        if (appearance == ShopItemButtonAppearance.NORMAL)
+            {
+                backgroundImage.color = defaultBackgroundColor;
+                backgroundImage.sprite = defaultBackgroundSprite;
+                frameImage.color = defaultFrameColor;
+                frameImage.sprite = defaultFrameSprite;
+            } else if (appearance == ShopItemButtonAppearance.HIGHLIGHTED)
+            {
+                backgroundImage.color = highlightedBackgroundColor;
+                frameImage.color = highlightedFrameeColor;
+            }
+    }
+
+    public void SetContentStatus(bool hasContent, Sprite sprite = null)
+    {
+        isEmpty = !hasContent;
+        if (!hasContent)
+        {
+            mainImage.gameObject.SetActive(false);
+            pricePanel.gameObject.SetActive(false);
+            quantityPanel.gameObject.SetActive(false);
+        } else {
+            mainImage.sprite = sprite;
+            mainImage.gameObject.SetActive(true);
+        }
     }
 }
