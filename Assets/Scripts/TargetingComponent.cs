@@ -5,9 +5,10 @@ using UnityEngine;
 public class TargetingComponent : MonoBehaviour
 {
 
-    [SerializeField] private bool targetable = true;
-    [SerializeField] private bool targeter = true;
+    [SerializeField] public bool targetable = true;
+    [SerializeField] public bool targeter = true;
     private TargetingComponent target;
+    public Fraction fraction = Fraction.ENEMY;
     
     // Start is called before the first frame update
     void Start()
@@ -37,6 +38,11 @@ public class TargetingComponent : MonoBehaviour
     public TargetingComponent GetTarget()
     {
         return target;
+    }
+
+    void OnMouseUp()
+    {
+        PlayerInfo.GetInstance().GetPlayer().GetComponent<TargetingComponent>().SetTarget(this);
     }
 
 

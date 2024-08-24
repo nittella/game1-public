@@ -13,6 +13,7 @@ public enum ItemsAndAbilitiesPanelMode
 
 public class PlayerInfo : MonoBehaviour
 {
+    [SerializeField] private GameObject player;
     public Item[] items;
 
     public Ability[] abilities;
@@ -48,6 +49,11 @@ public class PlayerInfo : MonoBehaviour
         return instance;
     }
 
+    public GameObject GetPlayer()
+    {
+        return player;
+    }
+
 
     // Start is called before the first frame update
     void Start()
@@ -71,7 +77,7 @@ public class PlayerInfo : MonoBehaviour
             if (ability is not null & ability.status == AbilityStatus.EMPTY)
             {
                 AbilityTemplate template = GameManager.GetInstance().FindAbilityTemplate(abilityTemplateId);
-                ability.BuildFromTemplate(template);
+                ability.BuildFromTemplate(template, player);
                 UpdateAbilitiesPanel();
                 UserLogManager.GetInstance().Show("You learned " + template.GetTitle());
                 break;
@@ -96,7 +102,7 @@ public class PlayerInfo : MonoBehaviour
             if (item is not null & item.GetStatus() == ItemStatus.EMPTY)
             {
                 ItemTemplate template = GameManager.GetInstance().FindItemTemplate(itemTemplateId);
-                item.BuildFromTemplate(template);
+                item.BuildFromTemplate(template, player);
                 UpdateItemsPanel();
                 return;
             }
@@ -257,7 +263,7 @@ public class PlayerInfo : MonoBehaviour
         if (item is not null)
         {
             Debug.Log("ApplyItemEffect: Item Index " + itemId);
-            item.ApplyEffect(gameObject);
+            item.ApplyEffect();
             RemoveItemById(itemId, 1);
         }
     }

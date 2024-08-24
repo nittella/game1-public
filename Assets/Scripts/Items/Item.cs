@@ -12,6 +12,7 @@ public enum ItemStatus
 
 public class Item : MonoBehaviour
 {
+    private GameObject owner;
     private ItemStatus status = ItemStatus.EMPTY;
 
     [TextArea(10,10)]
@@ -47,7 +48,7 @@ public class Item : MonoBehaviour
         status = newStatus;
     }
 
-    public void BuildFromTemplate(ItemTemplate template)
+    public void BuildFromTemplate(ItemTemplate template, GameObject itemOwner)
     {
         templateId = template.GetId();
         title = template.GetTitle();
@@ -56,17 +57,22 @@ public class Item : MonoBehaviour
         status = ItemStatus.INACTIVE;
         quantity = 1;
         effect = template.GetEffect();
+        owner = itemOwner;
     }
 
-    public void ApplyEffect(GameObject source)
+    public void ApplyEffect()
     {
         if (effect)
         {
 
-            effect.Apply(source);
+            effect.Apply(owner);
         }
         else {
             Debug.Log(title + ": No effect");
         }
+    }
+    public GameObject GetOwner()
+    {
+        return owner;
     }
 }

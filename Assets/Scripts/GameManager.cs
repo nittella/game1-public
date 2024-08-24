@@ -6,6 +6,11 @@ using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 
+public enum Fraction {
+    PLAYER,
+    ENEMY
+}
+
 public class GameManager : MonoBehaviour
 {
     public static GameManager instance;

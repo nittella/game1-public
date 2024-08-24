@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class Effect_AddShield : Effect
 {
+    public int shieldToAdd = 1;
     // Start is called before the first frame update
     void Start()
     {
@@ -16,8 +17,13 @@ public class Effect_AddShield : Effect
         
     }
 
-    public override void Apply(GameObject target)
+    public override void Apply(GameObject caster)
     {
         Debug.Log("Effect_AddShield:Apply");
+        HealthCompomemt targetHealthComponent = caster.GetComponent<HealthCompomemt>();
+        if (targetHealthComponent)
+        {
+            targetHealthComponent.AddShield(shieldToAdd);
+        }
     }
 }

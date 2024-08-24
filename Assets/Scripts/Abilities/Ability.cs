@@ -21,6 +21,9 @@ public class Ability : MonoBehaviour
     [SerializeField] public Sprite icon;
     private Effect effect;
     public string templateId;
+
+    [SerializeField] private GameObject owner;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -33,7 +36,7 @@ public class Ability : MonoBehaviour
         
     }
 
-    public void BuildFromTemplate(AbilityTemplate template)
+    public void BuildFromTemplate(AbilityTemplate template, GameObject abilityOwner)
     {
         title = template.GetTitle();
         description = template.GetDescription();
@@ -41,11 +44,12 @@ public class Ability : MonoBehaviour
         status = AbilityStatus.INACTIVE;
         effect = template.GetEffect();
         templateId = template.GetId();
+        owner = abilityOwner;
 
     }
     public void ApplyEffect()
     {
-        effect.Apply(gameObject);
+        effect.Apply(owner);
     }
 
     public AbilityStatus GetStatus()
@@ -57,5 +61,10 @@ public class Ability : MonoBehaviour
     {
         Debug.Log("Ability:SetStatus: " + templateId + " " + status + "->"+ newStatus);
         status = newStatus;
+    }
+
+    public GameObject GetOwner()
+    {
+        return owner;
     }
 }

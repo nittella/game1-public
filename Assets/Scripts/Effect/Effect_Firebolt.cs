@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class Effect_Firebolt : Effect
 {
+
+    public Projectile projectilePrefab;
     // Start is called before the first frame update
     void Start()
     {
@@ -15,8 +17,18 @@ public class Effect_Firebolt : Effect
     {
         
     }
-    public override void Apply(GameObject target)
+    public override void Apply(GameObject caster)
     {
-        Debug.Log("Effect_Firebolt:Apply");
+        GameObject target = GetTarget(caster);
+        TargetingComponent casterTargetingComp = caster.GetComponent<TargetingComponent>();
+        if (target)
+        {
+            if (casterTargetingComp)
+            {
+                Projectile projectile = Instantiate(projectilePrefab, caster.transform.position, Quaternion.identity);
+                projectile.Launch(target, casterTargetingComp.fraction);
+            }
+        }
+
     }
 }

@@ -11,6 +11,12 @@ public class HealthComponentChangedEvent : UnityEvent<HealthCompomemt, int, int>
 
 }
 
+[System.Serializable]
+public class HealthComponentDeathEvent : UnityEvent<HealthCompomemt>
+{  
+
+}
+
 public class HealthCompomemt : MonoBehaviour
 {
 
@@ -21,6 +27,7 @@ public class HealthCompomemt : MonoBehaviour
     public delegate void OnHealthChanged(int newHealth);
     public HealthComponentChangedEvent onHealthChanged;
     public HealthComponentChangedEvent onShieldChanged;
+    public HealthComponentDeathEvent onDeath;
 
     // Start is called before the first frame update
     void Start()
@@ -47,6 +54,10 @@ public class HealthCompomemt : MonoBehaviour
         shield = Math.Max(shield, 0);
         currentHealth = Math.Clamp(currentHealth, 0, maxHealth);
         onHealthChanged.Invoke(this, currentHealth, shield);
+        if (currentHealth == 0)
+        {
+            onDeath.Invoke(this);
+        }
     }
 
     public virtual void AddHealth(int health)

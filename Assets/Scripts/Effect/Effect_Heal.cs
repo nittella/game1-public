@@ -17,10 +17,10 @@ public class Effect_Heal : Effect
         
     }
 
-    public override void Apply(GameObject target)
+    public override void Apply(GameObject caster)
     {
         Debug.Log("Effect_Heal:Apply");
-        HealthCompomemt targetHealthComponent = target.GetComponent<HealthCompomemt>();
+        HealthCompomemt targetHealthComponent = caster.GetComponent<HealthCompomemt>();
         if (targetHealthComponent)
         {
             targetHealthComponent.AddHealth(addHitPoints);
