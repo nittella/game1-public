@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.PlasticSCM.Editor.WebApi;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -23,6 +24,7 @@ public class HealthCompomemt : MonoBehaviour
     public int maxHealth;
     public int currentHealth;
     public int shield = 0;
+    public VisualEffect deathEffectPrefab;
 
     public delegate void OnHealthChanged(int newHealth);
     public HealthComponentChangedEvent onHealthChanged;
@@ -57,6 +59,7 @@ public class HealthCompomemt : MonoBehaviour
         if (currentHealth == 0)
         {
             onDeath.Invoke(this);
+            HandleDeath();
         }
     }
 
@@ -78,6 +81,13 @@ public class HealthCompomemt : MonoBehaviour
         }
         shield = Math.Max(shield, 0);
         onHealthChanged.Invoke(this, currentHealth, shield);
+    }
+
+    private void HandleDeath()
+    {
+        VisualEffect visualEffect = Instantiate(deathEffectPrefab, gameObject.transform.position, Quaternion.identity);
+        visualEffect.Setup(gameObject);
+        Destroy(gameObject);
     }
 
 

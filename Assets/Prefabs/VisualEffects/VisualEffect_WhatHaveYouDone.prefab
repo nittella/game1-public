@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7611057155310320938
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6984701966363344561}
+  - component: {fileID: 1821523328364046847}
+  m_Layer: 0
+  m_Name: VisualEffect_WhatHaveYouDone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6984701966363344561
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7611057155310320938}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.019012451, y: -0.03999996, z: 0.08295818}
+  m_LocalScale: {x: 0.0149898, y: 0.0149898, z: 0.0149898}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1821523328364046847
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7611057155310320938}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 247d0b733ba8a994caa140e80c7a7a53, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  particlePrefab: {fileID: 8843819619322728677, guid: 57fd954dddf2f8a41aaf6de929426b91, type: 3}
+  emiter: {fileID: 0}
+  timeBetweenEmitions: 0.01
+  widthStep: 0.01
+  heightStep: 0.01
+  minLifeTime: 0.5
+  maxLifeTime: 1.5
+  minSpeed: 1
+  maxSpeed: 7
+  minSpeedUp: 0.5
+  maxSpeedUp: 1
+  minRotation: 0
+  maxRotation: 180
