@@ -29,7 +29,14 @@ public class PlayerController : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        
+        HealthCompomemt playerHealthComponent = theRB.gameObject.GetComponent<HealthCompomemt>();
+        if (playerHealthComponent is not null)
+        {
+            playerHealthComponent.onDamaged.AddListener (delegate {
+                KnockBack();
+            });
+        }
+
     }
 
     // Update is called once per frame

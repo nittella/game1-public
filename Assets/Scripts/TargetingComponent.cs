@@ -45,5 +45,52 @@ public class TargetingComponent : MonoBehaviour
         PlayerInfo.GetInstance().GetPlayer().GetComponent<TargetingComponent>().SetTarget(this);
     }
 
+    public void FindClosestTargetInRange(float range)
+    {
+        Fraction targetFraction = Fraction.PLAYER;
+        if (fraction == Fraction.PLAYER)
+        {
+            targetFraction = Fraction.ENEMY;
+        }
+        FindClosestTargetInRange(range, targetFraction);
+        
+    }
+    public void FindClosestTargetInRange(float range, Fraction targetFraction)
+    {
+        float closestTargetDistance = range;
+        foreach (TargetingComponent tgComp in FindObjectsByType<TargetingComponent>(FindObjectsSortMode.None))
+        {
+            float distanceBetween = Vector2.Distance((Vector2)tgComp.gameObject.transform.position, (Vector2)gameObject.transform.position);
+            if ((tgComp.fraction == targetFraction) & (distanceBetween < range) & (distanceBetween < closestTargetDistance))
+            {
+                target = tgComp;
+                closestTargetDistance = distanceBetween;
+            }
+        }
+    }
 
+    public void FindClosestTargetBetween(Transform transform1, Transform transform2, Fraction targetFraction)
+    {
+        float closestTargetDistance = 10000.0f;
+        foreach (TargetingComponent tgComp in FindObjectsByType<TargetingComponent>(FindObjectsSortMode.None))
+        {
+            float distanceBetween = Vector2.Distance((Vector2)tgComp.gameObject.transform.position, (Vector2)gameObject.transform.position);
+            if ((tgComp.fraction == targetFraction) & (distanceBetween < closestTargetDistance) & (tgComp.transform.position.x > transform1.position.x) & (tgComp.transform.position.x < transform2.position.x))
+            {
+                target = tgComp;
+                closestTargetDistance = distanceBetween;
+            }
+        }
+    }
+
+    public void FindClosestTargetBetween(Transform transform1, Transform transform2)
+    {
+        Fraction targetFraction = Fraction.PLAYER;
+        if (fraction == Fraction.PLAYER)
+        {
+            targetFraction = Fraction.ENEMY;
+        }
+        FindClosestTargetBetween(transform1, transform2, targetFraction);
+        
+    }
 }

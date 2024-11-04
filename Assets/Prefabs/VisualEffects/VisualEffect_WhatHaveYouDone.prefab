@@ -47,8 +47,8 @@ MonoBehaviour:
   particlePrefab: {fileID: 8843819619322728677, guid: 57fd954dddf2f8a41aaf6de929426b91, type: 3}
   emiter: {fileID: 0}
   timeBetweenEmitions: 0.01
-  widthStep: 0.01
-  heightStep: 0.01
+  widthStep: 0.03
+  heightStep: 0.03
   minLifeTime: 0.5
   maxLifeTime: 1.5
   minSpeed: 1

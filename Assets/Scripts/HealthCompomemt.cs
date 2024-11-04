@@ -18,49 +18,80 @@ public class HealthComponentDeathEvent : UnityEvent<HealthCompomemt>
 
 }
 
+[System.Serializable]
+public class HealthComponentDamagedEvent : UnityEvent
+{  
+
+}
+
 public class HealthCompomemt : MonoBehaviour
 {
 
     public int maxHealth;
     public int currentHealth;
     public int shield = 0;
-    public VisualEffect deathEffectPrefab;
+    public float secondsImuneAfterDamage = 0.0f;
 
     public delegate void OnHealthChanged(int newHealth);
     public HealthComponentChangedEvent onHealthChanged;
     public HealthComponentChangedEvent onShieldChanged;
+
+    [Header("On Damaged")]
+    public int[] onDamagedSFXIndexes;
+    public HealthComponentDamagedEvent onDamaged;
+
+    [Header("On Death")]
+    public VisualEffect deathEffectPrefab;
     public HealthComponentDeathEvent onDeath;
+
+    private float secondsAfterDamage = 0.0f;
 
     // Start is called before the first frame update
     void Start()
     {
         currentHealth = Math.Clamp(currentHealth, 0, maxHealth);
-
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        secondsAfterDamage += Time.deltaTime;
     }
 
     public void TakeDamage(int damage)
     {
-        if (damage >= 0)
+        if (secondsAfterDamage > secondsImuneAfterDamage)
         {
-            int shieldDamage = Math.Min(shield, damage);
-            shield -= - shieldDamage;
-            damage -= shieldDamage;
-            currentHealth -= damage;
+            int initialHealth = currentHealth;
+            if (damage >= 0)
+            {
+                int shieldDamage = Math.Min(shield, damage);
+                shield -= - shieldDamage;
+                damage -= shieldDamage;
+                currentHealth -= damage;
+            }
+            shield = Math.Max(shield, 0);
+            currentHealth = Math.Clamp(currentHealth, 0, maxHealth);
+            onHealthChanged.Invoke(this, currentHealth, shield);
+            if (initialHealth != currentHealth)
+            {
+                secondsAfterDamage = 0.0f;
+                onDamaged.Invoke();
+            }
+            if (currentHealth == 0)
+            {
+                onDeath.Invoke(this);
+                HandleDeath();
+            }
+            // play random sound for damaged
+            if ((initialHealth != currentHealth) & (currentHealth > 0) & (onDamagedSFXIndexes.Length > 0))
+            {
+                int i = UnityEngine.Random.Range(0, onDamagedSFXIndexes.Length);
+                AudioManager.instance.PlaySFXPitched(onDamagedSFXIndexes[i]);
+            }
         }
-        shield = Math.Max(shield, 0);
-        currentHealth = Math.Clamp(currentHealth, 0, maxHealth);
-        onHealthChanged.Invoke(this, currentHealth, shield);
-        if (currentHealth == 0)
-        {
-            onDeath.Invoke(this);
-            HandleDeath();
-        }
+
+
     }
 
     public virtual void AddHealth(int health)
@@ -87,7 +118,7 @@ public class HealthCompomemt : MonoBehaviour
     {
         VisualEffect visualEffect = Instantiate(deathEffectPrefab, gameObject.transform.position, Quaternion.identity);
         visualEffect.Setup(gameObject);
-        Destroy(gameObject);
+        gameObject.SetActive(false);
     }
 
 

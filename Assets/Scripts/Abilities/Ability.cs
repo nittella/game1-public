@@ -22,18 +22,22 @@ public class Ability : MonoBehaviour
     private Effect effect;
     public string templateId;
 
+    private float range;
+    private float cooldownTime;
+    private float timeSinceLastCast;
+
     [SerializeField] private GameObject owner;
 
     // Start is called before the first frame update
     void Start()
     {
-        
+        timeSinceLastCast = 0;
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        timeSinceLastCast += Time.deltaTime;
     }
 
     public void BuildFromTemplate(AbilityTemplate template, GameObject abilityOwner)
@@ -43,13 +47,17 @@ public class Ability : MonoBehaviour
         icon = template.GetSprite();
         status = AbilityStatus.INACTIVE;
         effect = template.GetEffect();
+        range = template.GetRange();
+        cooldownTime = template.GetCooldownTime();
         templateId = template.GetId();
         owner = abilityOwner;
 
     }
-    public void ApplyEffect()
+    public bool ApplyEffect()
     {
+        timeSinceLastCast = 0;
         effect.Apply(owner);
+        return true;
     }
 
     public AbilityStatus GetStatus()
@@ -66,5 +74,20 @@ public class Ability : MonoBehaviour
     public GameObject GetOwner()
     {
         return owner;
+    }
+
+    public float GetRange()
+    {
+        return range;
+    }
+
+    public float GetCooldownTime()
+    {
+        return cooldownTime;
+    }
+
+    public bool CanBeCasted()
+    {
+        return timeSinceLastCast > cooldownTime;
     }
 }
