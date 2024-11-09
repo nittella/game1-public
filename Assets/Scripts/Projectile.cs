@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Numerics;
 using Microsoft.Unity.VisualStudio.Editor;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -8,29 +9,29 @@ public class Projectile : MonoBehaviour
 {
     [SerializeField]private GameObject spriteObject;
 
-    [SerializeField]private int damage = 1;
-    [SerializeField]private float lifeTime = 1;
-    [SerializeField]private float speed = 1;
+    public int damage = 1;
+    public float lifeTime = 1;
+    public float speed = 1;
 
     public float positionMultiplier = 1;
-    public Vector3 targetPosition;
-    private bool isMoving = false;
+    public UnityEngine.Vector3 targetPosition;
+    protected bool isMoving = false;
     private float currentLifeTime = 0;
     public Fraction fraction;
 
     // Start is called before the first frame update
-    void Start()
+    protected virtual void Start()
     {
         
     }
 
     // Update is called once per frame
-    void Update()
+    protected virtual void Update()
     {
         if(isMoving)
         {
             var step =  speed * Time.deltaTime;
-            transform.position = Vector3.MoveTowards(transform.position, targetPosition, step);
+            transform.position = UnityEngine.Vector3.MoveTowards(transform.position, targetPosition, step);
             currentLifeTime += Time.deltaTime;
             if (currentLifeTime > lifeTime)
             {
@@ -44,6 +45,14 @@ public class Projectile : MonoBehaviour
         fraction = projectileFraction;
         Debug.Log(target.transform.position.ToString());
         targetPosition = transform.position + positionMultiplier * (target.transform.position - transform.position);
+        isMoving = true;
+    }
+
+    public void LaunchToPosition(UnityEngine.Vector3 position, Fraction projectileFraction)
+    {
+        fraction = projectileFraction;
+        Debug.Log(position.ToString());
+        targetPosition = transform.position + positionMultiplier * (position - transform.position);
         isMoving = true;
     }
 

@@ -79,7 +79,7 @@ public class EnemyAI : MonoBehaviour
             float distanceToTarget = Vector2.Distance(targetingComponent.GetTarget().gameObject.transform.position, transform.position);
             if (abilitySystem.IsCloseEnoghToCastAbility(0, distanceToTarget))
             {
-                if (abilitySystem.CanApplyAbility(0, distanceToTarget))
+                if (abilitySystem.CanApplyAbilityAtDistance(0, distanceToTarget))
                 {
                     Debug.Log("Applying Ability..");
                     messageIndicator = 0;

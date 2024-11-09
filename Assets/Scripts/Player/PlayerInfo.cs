@@ -74,10 +74,10 @@ public class PlayerInfo : MonoBehaviour
     {
         foreach (Ability ability in abilities)
         {
-            if (ability is not null & ability.status == AbilityStatus.EMPTY)
+            if (ability is not null & ability.GetStatus() == AbilityStatus.EMPTY)
             {
                 AbilityTemplate template = GameManager.GetInstance().FindAbilityTemplate(abilityTemplateId);
-                ability.BuildFromTemplate(template, player);
+                ability.BuildFromTemplate(template, player, player.gameObject.transform);
                 UpdateAbilitiesPanel();
                 UserLogManager.GetInstance().Show("You learned " + template.GetTitle());
                 break;
@@ -274,7 +274,7 @@ public class PlayerInfo : MonoBehaviour
         if (ability is not null)
         {
             Debug.Log("ApplyAbilityEffect: Ability Index " + abilityId);
-            ability.ApplyEffect();
+            ability.Cast();
         }
     }
 

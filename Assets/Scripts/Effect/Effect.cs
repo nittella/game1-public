@@ -16,7 +16,11 @@ public abstract class Effect : MonoBehaviour
         
     }
 
-    public abstract void Apply(GameObject caster);
+    public abstract void Apply(GameObject caster, Vector3 atPoint);
+    public void Apply(GameObject caster)
+    {
+        Apply(caster, caster.transform.position);
+    }
 
     public static GameObject GetTarget(GameObject caster)
     {

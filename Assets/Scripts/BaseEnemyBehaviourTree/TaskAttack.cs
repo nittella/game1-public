@@ -3,50 +3,43 @@ using System.Collections.Generic;
 using UnityEngine;
 
 using BehaviorTree;
+using UnityEngine.Rendering;
 
 public class TaskAttack : Node
 {
-    private Animator _animator;
 
-    private Transform _lastTarget;
-    // private EnemyManager _enemyManager;
+    private BaseEnemyBT _tree;
+    private int _attackID;
 
-    private float _attackTime = 1f;
-    private float _attackCounter = 0f;
-
-    public TaskAttack(Transform transform)
+    public TaskAttack(BaseEnemyBT tree, int attackID)
     {
-        _animator = transform.GetComponent<Animator>();
+        _tree = tree;
+        _attackID = attackID;
     }
 
     public override NodeState Evaluate()
     {
+        TargetingComponent target = _tree.targetingComponent.GetTarget();
+        if (target == null)
+        {
+            return NodeState.FAILURE;
+        }
+        if (_tree.abilitySystem.CanApplyAbilityAtDistance(_attackID, 0))
+        {
+            switch (_tree.abilitySystem.GetAbilityActivationStatus(_attackID))
+            {
+                case AbilityActivationStatus.READY:
+                    _tree.abilitySystem.ApplyAbility(_attackID);
+                    return NodeState.RUNNING;
+                case AbilityActivationStatus.CASTING:
+                    return NodeState.RUNNING;
+                case AbilityActivationStatus.COOLDOWN:
+                    return NodeState.SUCCESS;
+                default:
+                    return NodeState.FAILURE;
+            }
+        }
         return NodeState.FAILURE;
-    //     Transform target = (Transform)GetData("target");
-    //     if (target != _lastTarget)
-    //     {
-    //         _enemyManager = target.GetComponent<EnemyManager>();
-    //         _lastTarget = target;
-    //     }
-
-    //     _attackCounter += Time.deltaTime;
-    //     if (_attackCounter >= _attackTime)
-    //     {
-    //         bool enemyIsDead = _enemyManager.TakeHit();
-    //         if (enemyIsDead)
-    //         {
-    //             ClearData("target");
-    //             _animator.SetBool("Attacking", false);
-    //             _animator.SetBool("Walking", true);
-    //         }
-    //         else
-    //         {
-    //             _attackCounter = 0f;
-    //         }
-    //     }
-
-    //     state = NodeState.RUNNING;
-    //     return state;
     }
 
 }

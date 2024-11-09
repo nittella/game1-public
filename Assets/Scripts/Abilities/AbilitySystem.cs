@@ -17,6 +17,9 @@ public class AbilityImplementation
 
     [SerializeField]
     public int SFXId;
+    
+    [SerializeField]
+    public Transform effectLaunchPoint;
 
 }
 
@@ -35,9 +38,8 @@ public class AbilitySystem : MonoBehaviour
         {
             AbilityImplementation abilityImplementation = abilityImplementations[i];
             abilityImplementation.ability = gameObject.AddComponent<Ability>();
-            abilityImplementation.ability.BuildFromTemplate(abilityImplementation.abilityTemplate, owner);
-            abilityImplementation.ability.status = AbilityStatus.ACTIVE;
-
+            abilityImplementation.ability.BuildFromTemplate(abilityImplementation.abilityTemplate, owner, abilityImplementations[i].effectLaunchPoint);
+            abilityImplementation.ability.SetStatus(AbilityStatus.ACTIVE);
         }
     }
 
@@ -52,7 +54,7 @@ public class AbilitySystem : MonoBehaviour
         if (index < abilityImplementations.Length)
         {
             
-            bool isApplied = abilityImplementations[index].ability.ApplyEffect();
+            bool isApplied = abilityImplementations[index].ability.Cast();
             if (isApplied)
             {
                 anim.SetTrigger(abilityImplementations[index].animTriggerName);
@@ -72,14 +74,24 @@ public class AbilitySystem : MonoBehaviour
         return false;
     }
 
-    public bool CanApplyAbility(int index, float distanceToTarget)
+    public bool CanApplyAbilityAtDistance(int index, float distanceToTarget)
     {
         if (index < abilityImplementations.Length) 
         {
             Ability ability = abilityImplementations[index].ability;
-            return (distanceToTarget < ability.GetRange()) & ability.CanBeCasted();
+            return distanceToTarget < ability.GetRange();
         }
         Debug.Log("AbilitySystem:CanApplyAbility:No ability with index " + index.ToString());
         return false;
+    }
+
+    public AbilityActivationStatus GetAbilityActivationStatus(int index)
+    {
+        if (index < abilityImplementations.Length) 
+        {
+            Ability ability = abilityImplementations[index].ability;
+            return ability.GetActivationStatus();
+        }
+        return AbilityActivationStatus.COOLDOWN;
     }
 }

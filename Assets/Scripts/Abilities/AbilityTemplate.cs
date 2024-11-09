@@ -13,9 +13,11 @@ public class AbilityTemplate : MonoBehaviour
     [SerializeField] private string description;
     [SerializeField] private Sprite icon;
     [SerializeField] private Effect effect;
-    [SerializeField] private float range=10.0f;
+    [SerializeField] private float range = 10.0f;
     // [SerializeField] private float castTime;
-    [SerializeField] private float cooldownTime=1.0f;
+    [SerializeField] private float cooldownTime = 1.0f;
+    [SerializeField] private float castTime = 0f;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -58,5 +60,9 @@ public class AbilityTemplate : MonoBehaviour
     public float GetCooldownTime()
     {
         return cooldownTime;
+    }
+    public float GetCastTime()
+    {
+        return castTime;
     }
 }

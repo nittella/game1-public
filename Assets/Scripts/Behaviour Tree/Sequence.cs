@@ -9,28 +9,29 @@ namespace BehaviorTree
 
         public override NodeState Evaluate()
         {
-            bool anyChildIsRunning = false;
-
             foreach (Node node in children)
             {
                 switch (node.Evaluate())
                 {
                     case NodeState.FAILURE:
                         state = NodeState.FAILURE;
+                        UnityEngine.Debug.Log(node.ToString() + " FAILURE");
                         return state;
                     case NodeState.SUCCESS:
+                        UnityEngine.Debug.Log(node.ToString() + " SUCCESS");
                         continue;
                     case NodeState.RUNNING:
-                        anyChildIsRunning = true;
-                        continue;
+                        UnityEngine.Debug.Log(node.ToString() + " RUNNING");
+                        return NodeState.RUNNING;
+                        // anyChildIsRunning = true;
                     default:
                         state = NodeState.SUCCESS;
                         return state;
                 }
             }
 
-            state = anyChildIsRunning ? NodeState.RUNNING : NodeState.SUCCESS;
-            return state;
+            // state = anyChildIsRunning ? NodeState.RUNNING : NodeState.SUCCESS;
+            return NodeState.SUCCESS;
         }
 
     }

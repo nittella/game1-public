@@ -63,27 +63,27 @@ public class InputManager : MonoBehaviour
         if (context.performed)
         {
             interactPressed = true;
-            Debug.Log("InteractButtonPressed->canceled");
+            // Debug.Log("InteractButtonPressed->canceled");
         }
         else if (context.canceled)
         {
             interactPressed = false;
-            Debug.Log("InteractButtonPressed->canceled");
+            // Debug.Log("InteractButtonPressed->canceled");
         } 
     }
 
     public void SubmitPressed(InputAction.CallbackContext context)
     {
-        Debug.Log("SubmitPressed");
+        // Debug.Log("SubmitPressed");
         if (context.performed)
         {
             submitPressed = true;
-            Debug.Log("SubmitPressed->performed");
+            // Debug.Log("SubmitPressed->performed");
         }
         else if (context.canceled)
         {
             submitPressed = false;
-            Debug.Log("SubmitPressed->canceled");
+            // Debug.Log("SubmitPressed->canceled");
         } 
     }
 
@@ -91,12 +91,12 @@ public class InputManager : MonoBehaviour
     {
         if (context.performed)
         {
-            Debug.Log("UpPressed->performed");
+            // Debug.Log("UpPressed->performed");
             upPressed = true;
         }
         else if (context.canceled)
         {
-            Debug.Log("UpPressed->canceled");
+            // Debug.Log("UpPressed->canceled");
             upPressed = false;
         } 
     }
@@ -104,12 +104,12 @@ public class InputManager : MonoBehaviour
     {
         if (context.performed)
         {
-            Debug.Log("DownPressed->performed");
+            // Debug.Log("DownPressed->performed");
             downPressed = true;
         }
         else if (context.canceled)
         {
-            Debug.Log("DownPressed->canceled");
+            // Debug.Log("DownPressed->canceled");
             downPressed = false;
         } 
     }

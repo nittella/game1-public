@@ -17,7 +17,7 @@ public class Effect_Heal : Effect
         
     }
 
-    public override void Apply(GameObject caster)
+    public override void Apply(GameObject caster, Vector3 atPoint)
     {
         Debug.Log("Effect_Heal:Apply");
         HealthCompomemt targetHealthComponent = caster.GetComponent<HealthCompomemt>();

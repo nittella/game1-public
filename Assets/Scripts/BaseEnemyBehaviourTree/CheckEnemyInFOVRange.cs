@@ -10,16 +10,24 @@ public class CheckEnemyInFOVRange : Node
 
     private Transform _transform;
     private Animator _animator;
+    private BaseEnemyBT _tree;
 
-    public CheckEnemyInFOVRange(Transform transform)
+    public CheckEnemyInFOVRange(BaseEnemyBT tree, Transform transform)
     {
         _transform = transform;
         _animator = transform.GetComponent<Animator>();
+        _tree = tree;
     }
 
     public override NodeState Evaluate()
     {
-        return NodeState.FAILURE;
+        _tree.targetingComponent.FindClosestTargetInRange(_tree.enemyDetectionRange, Fraction.PLAYER);
+        TargetingComponent target = _tree.targetingComponent.GetTarget();
+        if (target == null)
+        {
+            return NodeState.FAILURE;
+        }
+        return NodeState.SUCCESS;
     //     object t = GetData("target");
     //     if (t == null)
     //     {
@@ -35,8 +43,7 @@ public class CheckEnemyInFOVRange : Node
     //         }
 
     //         state = NodeState.FAILURE;
-    //         return state;
-    //     }
+    //         return state;    //     }
 
     //     state = NodeState.SUCCESS;
     //     return state;

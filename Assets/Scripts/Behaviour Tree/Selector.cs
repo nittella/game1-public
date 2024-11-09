@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.Diagnostics;
+using UnityEngine;
 
 namespace BehaviorTree
 {
@@ -9,24 +11,27 @@ namespace BehaviorTree
 
         public override NodeState Evaluate()
         {
+            bool anySuccess = false;
             foreach (Node node in children)
             {
                 switch (node.Evaluate())
                 {
                     case NodeState.FAILURE:
+                        UnityEngine.Debug.Log(node.ToString() + " FAILURE");
                         continue;
                     case NodeState.SUCCESS:
                         state = NodeState.SUCCESS;
+                        UnityEngine.Debug.Log(node.ToString() + " SUCCESS");
                         return state;
                     case NodeState.RUNNING:
+                        UnityEngine.Debug.Log(node.ToString() + " RUNNING");
                         state = NodeState.RUNNING;
                         return state;
                     default:
                         continue;
                 }
             }
-
-            state = NodeState.FAILURE;
+            state = anySuccess ? NodeState.SUCCESS : NodeState.FAILURE;
             return state;
         }
 

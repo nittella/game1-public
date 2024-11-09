@@ -6,37 +6,26 @@ using BehaviorTree;
 
 public class CheckEnemyInAttackRange : Node
 {
-    private Transform _transform;
-    private Animator _animator;
+    private BaseEnemyBT _tree;
+    private float _attackRange;
 
-    public CheckEnemyInAttackRange(Transform transform)
+    public CheckEnemyInAttackRange(BaseEnemyBT tree, float attackRange)
     {
-        _transform = transform;
-        _animator = transform.GetComponent<Animator>();
+        _tree = tree;
+        _attackRange = attackRange;
     }
 
     public override NodeState Evaluate()
     {
-        return NodeState.FAILURE;
-    //     object t = GetData("target");
-    //     if (t == null)
-    //     {
-    //         state = NodeState.FAILURE;
-    //         return state;
-    //     }
-
-    //     Transform target = (Transform)t;
-    //     if (Vector3.Distance(_transform.position, target.position) <= GuardBT.attackRange)
-    //     {
-    //         _animator.SetBool("Attacking", true);
-    //         _animator.SetBool("Walking", false);
-
-    //         state = NodeState.SUCCESS;
-    //         return state;
-    //     }
-
-    //     state = NodeState.FAILURE;
-    //     return state;
+        _tree.targetingComponent.FindClosestTargetInRange(_attackRange, Fraction.PLAYER);
+        TargetingComponent target = _tree.targetingComponent.GetTarget();
+        if (target == null)
+        {
+            return NodeState.FAILURE;
+        }
+        _tree.movementComponent.MoveTowards(target.gameObject.transform);
+        _tree.movementComponent.stopMovement = true;
+        return NodeState.SUCCESS;
     }
 
 }

@@ -53,7 +53,10 @@ public class MovementComponent : MonoBehaviour
         }
 
         if (stopMovement)
-        {
+        {    
+            anim.SetFloat("xSpeed", 0);
+            activeSpeed = 0;
+            LookAtTarget();
             return;
         }
         
@@ -67,6 +70,13 @@ public class MovementComponent : MonoBehaviour
                 activeSpeed = runSpeed;
             }
             
+            // if target is reached, then don't move
+            if (Math.Abs(target.transform.position.x - transform.position.x) < 0.01f)
+            {
+                stopMovement = true;
+                activeSpeed = 0;
+                return;
+            }
             int movementDirection = Math.Sign(target.transform.position.x - transform.position.x);
             theRB.velocity = new Vector2(movementDirection * activeSpeed, theRB.velocity.y);
             // Vector2.MoveTowards((Vector2)transform.position, (Vector2)target.position, activeSpeed * Time.deltaTime);
@@ -97,15 +107,16 @@ public class MovementComponent : MonoBehaviour
             {
                 isDoubleJumping = false;
             }
-
-            if (theRB.velocity.x > 0)
+            
+            if (theRB.velocity.x > 0.1f | movementDirection > 0)
             {
                 transform.localScale = Vector3.one;
             }
-            if (theRB.velocity.x < 0)
+            if (theRB.velocity.x <  -0.1f | movementDirection < 0)
             {
                 transform.localScale = new Vector3(-1f, 1f, 1f);
             }
+
 
             // handle animation
             anim.SetFloat("xSpeed", Mathf.Abs(theRB.velocity.x));
@@ -140,5 +151,22 @@ public class MovementComponent : MonoBehaviour
     public void MoveTowards(Transform movementTarget)
     {
         target = movementTarget;
+        stopMovement = false;
+    }
+
+    private void LookAtTarget()
+    {
+        if (target != null)
+        {
+            int movementDirection = Math.Sign(target.transform.position.x - transform.position.x);
+            if (movementDirection > 0)
+            {
+                transform.localScale = Vector3.one;
+            }
+            if (movementDirection < 0)
+            {
+                transform.localScale = new Vector3(-1f, 1f, 1f);
+            }
+        }
     }
 }

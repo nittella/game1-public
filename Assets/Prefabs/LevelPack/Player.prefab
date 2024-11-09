@@ -61,8 +61,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 128
   anim: {fileID: 572967309532501072}
-  knockbackDuration: 1
-  knockbackSpeed: 1
+  knockbackDuration: 0.5
+  knockbackSpeed: 2
 --- !u!50 &5362147284014861812
 Rigidbody2D:
   serializedVersion: 4
@@ -152,16 +152,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d879e7d7a9cd0374d895ccf7ea6d6c3a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxHealth: 3
-  currentHealth: 2
+  maxHealth: 5
+  currentHealth: 5
   shield: 0
-  deathEffectPrefab: {fileID: 1821523328364046847, guid: 705712894d627374dba08fdff5f65c95, type: 3}
+  secondsImuneAfterDamage: 0.2
   onHealthChanged:
     m_PersistentCalls:
       m_Calls: []
   onShieldChanged:
     m_PersistentCalls:
       m_Calls: []
+  onDamagedSFXIndexes: 0100000002000000030000000400000005000000
+  onDamaged:
+    m_PersistentCalls:
+      m_Calls: []
+  deathEffectPrefab: {fileID: 1821523328364046847, guid: 705712894d627374dba08fdff5f65c95, type: 3}
   onDeath:
     m_PersistentCalls:
       m_Calls: []

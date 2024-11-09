@@ -9,10 +9,18 @@ public enum AbilityStatus
     INACTIVE
 }
 
+public enum AbilityActivationStatus
+{
+    READY,
+    CASTING,
+    COOLDOWN
+}
+
 public class Ability : MonoBehaviour
 {
 
-    public AbilityStatus status = AbilityStatus.EMPTY;
+    private AbilityStatus status = AbilityStatus.EMPTY;
+    private AbilityActivationStatus activationStatus = AbilityActivationStatus.READY;
 
     [TextArea(10,10)]
     [SerializeField] public string title;
@@ -21,26 +29,59 @@ public class Ability : MonoBehaviour
     [SerializeField] public Sprite icon;
     private Effect effect;
     public string templateId;
-
     private float range;
+    private Transform castPoint;
+
+    //cooldown
     private float cooldownTime;
-    private float timeSinceLastCast;
+    private float cooldownTimeCounter;
+
+    //cast time
+    private float castTime;
+    private float castTimeCounter;
+    
+    
 
     [SerializeField] private GameObject owner;
 
     // Start is called before the first frame update
     void Start()
     {
-        timeSinceLastCast = 0;
+
     }
 
     // Update is called once per frame
     void Update()
     {
-        timeSinceLastCast += Time.deltaTime;
+        if (activationStatus == AbilityActivationStatus.READY)
+        {
+            return;
+
+        } else if (activationStatus == AbilityActivationStatus.COOLDOWN)
+        {
+            cooldownTimeCounter += Time.deltaTime;
+            if (cooldownTimeCounter > cooldownTime)
+            {
+                cooldownTimeCounter = 0;
+                activationStatus = AbilityActivationStatus.READY;
+                Debug.Log(gameObject.ToString() + " READY");
+            }
+        } else if (activationStatus == AbilityActivationStatus.CASTING)
+        {
+            castTimeCounter += Time.deltaTime;
+            if (castTimeCounter > castTime)
+            {
+                castTimeCounter = 0;
+                cooldownTimeCounter = 0;
+                activationStatus = AbilityActivationStatus.COOLDOWN;
+                Debug.Log(gameObject.ToString() + " COOLDOWN");
+                ApplyEffect();
+            }
+        }
+
     }
 
-    public void BuildFromTemplate(AbilityTemplate template, GameObject abilityOwner)
+    public void BuildFromTemplate(AbilityTemplate template, GameObject abilityOwner, Transform abilityCastPoint)
     {
         title = template.GetTitle();
         description = template.GetDescription();
@@ -49,20 +90,38 @@ public class Ability : MonoBehaviour
         effect = template.GetEffect();
         range = template.GetRange();
         cooldownTime = template.GetCooldownTime();
+        castTime = template.GetCastTime();
         templateId = template.GetId();
         owner = abilityOwner;
+        castPoint = abilityCastPoint;
 
     }
-    public bool ApplyEffect()
+    private bool ApplyEffect()
     {
-        timeSinceLastCast = 0;
-        effect.Apply(owner);
+        effect.Apply(owner, castPoint.position);
         return true;
+    }
+
+    public bool Cast()
+    {
+        if (CanBeCasted())
+        {
+            castTimeCounter = 0f;
+            activationStatus = AbilityActivationStatus.CASTING;
+            Debug.Log(gameObject.ToString() + " CASTING");
+            return true;
+        }
+        return false;
     }
 
     public AbilityStatus GetStatus()
     {
         return status;
+    }
+
+    public AbilityActivationStatus GetActivationStatus()
+    {
+        return activationStatus;
     }
 
     public void SetStatus(AbilityStatus newStatus)
@@ -88,6 +147,6 @@ public class Ability : MonoBehaviour
 
     public bool CanBeCasted()
     {
-        return timeSinceLastCast > cooldownTime;
+        return activationStatus == AbilityActivationStatus.READY;
     }
 }

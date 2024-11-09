@@ -17,7 +17,8 @@ public class Effect_Firebolt : Effect
     {
         
     }
-    public override void Apply(GameObject caster)
+
+    public override void Apply(GameObject caster, Vector3 atPoint)
     {
         GameObject target = GetTarget(caster);
         TargetingComponent casterTargetingComp = caster.GetComponent<TargetingComponent>();
@@ -25,10 +26,11 @@ public class Effect_Firebolt : Effect
         {
             if (casterTargetingComp)
             {
-                Projectile projectile = Instantiate(projectilePrefab, caster.transform.position, Quaternion.identity);
+                Projectile projectile = Instantiate(projectilePrefab, atPoint, Quaternion.identity);
                 projectile.Launch(target, casterTargetingComp.fraction);
             }
         }
 
     }
+
 }

@@ -57,6 +57,7 @@ public class TargetingComponent : MonoBehaviour
     }
     public void FindClosestTargetInRange(float range, Fraction targetFraction)
     {
+        target = null;
         float closestTargetDistance = range;
         foreach (TargetingComponent tgComp in FindObjectsByType<TargetingComponent>(FindObjectsSortMode.None))
         {
@@ -71,6 +72,7 @@ public class TargetingComponent : MonoBehaviour
 
     public void FindClosestTargetBetween(Transform transform1, Transform transform2, Fraction targetFraction)
     {
+        target = null;
         float closestTargetDistance = 10000.0f;
         foreach (TargetingComponent tgComp in FindObjectsByType<TargetingComponent>(FindObjectsSortMode.None))
         {

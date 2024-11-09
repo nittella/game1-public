@@ -4,14 +4,25 @@ using UnityEngine;
 
 public class BaseEnemyBT : BehaviorTree.Tree
 {
-    public UnityEngine.Transform[] waypoints;
-
+    [Header("Components")]
     public MovementComponent movementComponent;
-    public float movementSpeed = 2.0f;
     public Animator anim;
     public TargetingComponent targetingComponent;
-    public Ability attack1;
-    public Ability attack2;
+    public AbilitySystem abilitySystem;
+
+    [Header("Task Patrol")]
+    public UnityEngine.Transform[] waypoints;
+    public float patrolWaitTime = 2.0f;
+
+    [Header("Check Enemy")]
+    public float enemyDetectionRange;
+    public Transform enemyDetectionLeftBound;
+    public Transform enemyDetectionRightBound;
+
+    [Header("Go to Target")]
+    public Transform removeAggroZeroPoint;
+    public float removeAggroDistance;
+
 
     protected override Node SetupTree()
     {
@@ -21,17 +32,22 @@ public class BaseEnemyBT : BehaviorTree.Tree
         }
         Node root = new Selector(new List<Node>
         {
-            //new Sequence(new List<Node>
-            //{
-            //    new CheckEnemyInAttackRange(transform),
-            //    new TaskAttack(transform),
-            //}),
-            // new Sequence(new List<Node>
-            // {
-            //     new CheckEnemyInFOVRange(transform),
-            //     new TaskGoToTarget(transform),
-            // }),
-            new TaskPatrol(this, transform, waypoints),
+            new Sequence(new List<Node>
+            {
+               new CheckEnemyInAttackRange(this, 3.0f),
+               new TaskAttack(this, 1),
+            }),
+            new Sequence(new List<Node>
+            {
+               new CheckEnemyInAttackRange(this, 5.0f),
+               new TaskAttack(this, 0),
+            }),
+            new Sequence(new List<Node>
+            {
+                new CheckEnemyBetweenWaypoints(this, enemyDetectionLeftBound, enemyDetectionRightBound),
+                new TaskGoToTarget(this,  transform, removeAggroZeroPoint.position, removeAggroDistance, 5.0f),
+            }),
+            new TaskPatrol(this, transform, waypoints, patrolWaitTime),
         });
 
         return root;
