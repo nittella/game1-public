@@ -17,14 +17,14 @@ namespace BehaviorTree
                 switch (node.Evaluate())
                 {
                     case NodeState.FAILURE:
-                        UnityEngine.Debug.Log(node.ToString() + " FAILURE");
+                        // UnityEngine.Debug.Log(node.ToString() + " FAILURE");
                         continue;
                     case NodeState.SUCCESS:
                         state = NodeState.SUCCESS;
-                        UnityEngine.Debug.Log(node.ToString() + " SUCCESS");
+                        // UnityEngine.Debug.Log(node.ToString() + " SUCCESS");
                         return state;
                     case NodeState.RUNNING:
-                        UnityEngine.Debug.Log(node.ToString() + " RUNNING");
+                        // UnityEngine.Debug.Log(node.ToString() + " RUNNING");
                         state = NodeState.RUNNING;
                         return state;
                     default:

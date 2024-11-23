@@ -15,13 +15,13 @@ namespace BehaviorTree
                 {
                     case NodeState.FAILURE:
                         state = NodeState.FAILURE;
-                        UnityEngine.Debug.Log(node.ToString() + " FAILURE");
+                        // UnityEngine.Debug.Log(node.ToString() + " FAILURE");
                         return state;
                     case NodeState.SUCCESS:
-                        UnityEngine.Debug.Log(node.ToString() + " SUCCESS");
+                        // UnityEngine.Debug.Log(node.ToString() + " SUCCESS");
                         continue;
                     case NodeState.RUNNING:
-                        UnityEngine.Debug.Log(node.ToString() + " RUNNING");
+                        // UnityEngine.Debug.Log(node.ToString() + " RUNNING");
                         return NodeState.RUNNING;
                         // anyChildIsRunning = true;
                     default:
