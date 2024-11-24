@@ -826,10 +826,6 @@ PrefabInstance:
     m_TransformParent: {fileID: 1171473571259518794}
     m_Modifications:
     - target: {fileID: 5277219700920467831, guid: d870f16fbc5a7114f859635769f89c31, type: 3}
-      propertyPath: m_Camera
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 5277219700920467831, guid: d870f16fbc5a7114f859635769f89c31, type: 3}
       propertyPath: m_ActionEvents.Array.data[18].m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 7665573480243598056}
@@ -1041,15 +1037,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7501241024424188339, guid: d6d6a9cb0fb12624e857184e89b62188, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -11.74529
+      value: 287.98
       objectReference: {fileID: 0}
     - target: {fileID: 7501241024424188339, guid: d6d6a9cb0fb12624e857184e89b62188, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -4.0536976
+      value: -0.79
       objectReference: {fileID: 0}
     - target: {fileID: 7501241024424188339, guid: d6d6a9cb0fb12624e857184e89b62188, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.02024896
+      value: -0.025388783
       objectReference: {fileID: 0}
     - target: {fileID: 7501241024424188339, guid: d6d6a9cb0fb12624e857184e89b62188, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1468,10 +1464,6 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 7309296823218989425}
-    - target: {fileID: 3738261332658193598, guid: 3efaf13090df5e6429c3635966de135e, type: 3}
-      propertyPath: cam
-      value: 
-      objectReference: {fileID: 0}
     - target: {fileID: 3872368324645014055, guid: 3efaf13090df5e6429c3635966de135e, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 

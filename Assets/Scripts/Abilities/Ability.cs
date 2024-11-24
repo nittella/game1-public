@@ -39,6 +39,8 @@ public class Ability : MonoBehaviour
     //cast time
     private float castTime;
     private float castTimeCounter;
+
+    private Object visualEffectPrefab;
     
     
 
@@ -94,11 +96,16 @@ public class Ability : MonoBehaviour
         templateId = template.GetId();
         owner = abilityOwner;
         castPoint = abilityCastPoint;
+        visualEffectPrefab = template.GetVisualEffect();
 
     }
     private bool ApplyEffect()
     {
         effect.Apply(owner, castPoint.position);
+        if (visualEffectPrefab)
+        {
+            Instantiate(visualEffectPrefab, castPoint.position, Quaternion.identity);
+        }
         return true;
     }
 

@@ -18,6 +18,7 @@ public class AbilityTemplate : MonoBehaviour
     [SerializeField] private float cooldownTime = 1.0f;
     [SerializeField] private float castTime = 0f;
 
+    [SerializeField] private Object visualEffectPrefab;
     // Start is called before the first frame update
     void Start()
     {
@@ -64,5 +65,10 @@ public class AbilityTemplate : MonoBehaviour
     public float GetCastTime()
     {
         return castTime;
+    }
+
+    public Object GetVisualEffect()
+    {
+        return visualEffectPrefab;
     }
 }

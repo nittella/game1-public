@@ -58,6 +58,7 @@ MonoBehaviour:
   abilityTemplates:
   - {fileID: 8983865357610761957}
   - {fileID: 3094551648835223060}
+  - {fileID: 9063541347828021550}
 --- !u!1 &601240246553297722
 GameObject:
   m_ObjectHideFlags: 0
@@ -162,6 +163,56 @@ MonoBehaviour:
   - {fileID: 0}
   activateOnDone: []
   deactivateOnDone: []
+--- !u!1 &1187110126033816265
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 513905063105367021}
+  - component: {fileID: 5024844971082746396}
+  m_Layer: 0
+  m_Name: Effect_EyesOfFire
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &513905063105367021
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1187110126033816265}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5888907396439540398}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5024844971082746396
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1187110126033816265}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb8de20cae193c24595d9fa053b53c96, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  projectileZonePrefab: {fileID: 1554293279153841404, guid: beaaef2ba95ea284997761060d2a172b, type: 3}
+  expantionTime: 1
+  startScaleX: 1
+  endScaleX: 1
+  startScaleY: 1
+  endScaleY: 1
 --- !u!1 &1272670256932795456
 GameObject:
   m_ObjectHideFlags: 0
@@ -306,6 +357,60 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   addHitPoints: 1
+--- !u!1 &2613244862352087037
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5850661706718140279}
+  - component: {fileID: 9063541347828021550}
+  m_Layer: 0
+  m_Name: EyesOfFireTemplate
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5850661706718140279
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2613244862352087037}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5518645275246616817}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &9063541347828021550
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2613244862352087037}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99953a18d813a1e42a44c6133411abdc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  id: eyes_of_fire
+  title: Eyes Of Fire
+  description: Your eyes burn and emmit streams of fire dealing damage to enemies
+    near you
+  icon: {fileID: 21300000, guid: deb92854434adb248ab4a843e37c8ad6, type: 3}
+  effect: {fileID: 5024844971082746396}
+  range: 5
+  cooldownTime: 1
+  castTime: 0
+  visualEffectPrefab: {fileID: 2390427967216973372, guid: 23d7a7515284a8c43aa88bc3e969ca05, type: 3}
 --- !u!1 &3034393267808064168
 GameObject:
   m_ObjectHideFlags: 0
@@ -394,6 +499,7 @@ Transform:
   - {fileID: 5256091339308906987}
   - {fileID: 8813035721711822984}
   - {fileID: 2686583289854901201}
+  - {fileID: 513905063105367021}
   m_Father: {fileID: 5236654947214220645}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3862556531397623906
@@ -575,6 +681,7 @@ MonoBehaviour:
   range: 10
   cooldownTime: 1
   castTime: 0
+  visualEffectPrefab: {fileID: 0}
 --- !u!1 &6012750960115967164
 GameObject:
   m_ObjectHideFlags: 0
@@ -627,6 +734,7 @@ MonoBehaviour:
   range: 3
   cooldownTime: 3
   castTime: 0.7
+  visualEffectPrefab: {fileID: 0}
 --- !u!1 &6077787258376112677
 GameObject:
   m_ObjectHideFlags: 0
@@ -756,6 +864,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3760096870503023538}
+  - {fileID: 5850661706718140279}
   - {fileID: 5619392026185510026}
   - {fileID: 7654718473889912191}
   - {fileID: 3019210732558277451}
@@ -813,6 +922,7 @@ MonoBehaviour:
   range: 10
   cooldownTime: 1
   castTime: 0
+  visualEffectPrefab: {fileID: 0}
 --- !u!1 &7587621183359310074
 GameObject:
   m_ObjectHideFlags: 0
@@ -899,3 +1009,4 @@ MonoBehaviour:
   range: 5
   cooldownTime: 2.5
   castTime: 0.5
+  visualEffectPrefab: {fileID: 0}
