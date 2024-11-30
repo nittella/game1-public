@@ -40,7 +40,7 @@ public class Ability : MonoBehaviour
     private float castTime;
     private float castTimeCounter;
 
-    private Object visualEffectPrefab;
+    private GameObject visualEffectPrefab;
     
     
 
@@ -104,7 +104,8 @@ public class Ability : MonoBehaviour
         effect.Apply(owner, castPoint.position);
         if (visualEffectPrefab)
         {
-            Instantiate(visualEffectPrefab, castPoint.position, Quaternion.identity);
+            GameObject visEffect = Instantiate(visualEffectPrefab, castPoint.position, Quaternion.identity);
+            visEffect.transform.SetParent(owner.transform);
         }
         return true;
     }

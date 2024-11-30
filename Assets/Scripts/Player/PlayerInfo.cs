@@ -14,9 +14,10 @@ public enum ItemsAndAbilitiesPanelMode
 public class PlayerInfo : MonoBehaviour
 {
     [SerializeField] private GameObject player;
+    [SerializeField] public AbilitySystem playerAbilitySystem;
     public Item[] items;
 
-    public Ability[] abilities;
+    // public Ability[] abilities;
 
     public int maxActiveItems;
     public int maxActiveAbilities;
@@ -72,18 +73,9 @@ public class PlayerInfo : MonoBehaviour
 
     public void AddAbilityById(string abilityTemplateId)
     {
-        foreach (Ability ability in abilities)
-        {
-            if (ability is not null & ability.GetStatus() == AbilityStatus.EMPTY)
-            {
-                AbilityTemplate template = GameManager.GetInstance().FindAbilityTemplate(abilityTemplateId);
-                ability.BuildFromTemplate(template, player, player.gameObject.transform);
-                UpdateAbilitiesPanel();
-                UserLogManager.GetInstance().Show("You learned " + template.GetTitle());
-                break;
-            }
-        }
-
+        AbilityTemplate template = GameManager.GetInstance().FindAbilityTemplate(abilityTemplateId);
+        playerAbilitySystem.AddAbility(template);
+        UserLogManager.GetInstance().Show("You learned " + template.GetTitle());
     }
 
     private void AddItemById(string itemTemplateId)
@@ -133,7 +125,7 @@ public class PlayerInfo : MonoBehaviour
             itemButton.gameObject.SetActive(false);
             if (i < maxActiveAbilities)
             {
-                Ability ability = FindAbilityById(activeAbilities[i]);
+                Ability ability = playerAbilitySystem.FindAbilityByTemplateId(activeAbilities[i]);
                 itemButton.gameObject.SetActive(true);
                 itemButton.SetContentStatus(false);
                 itemButton.SetAppearence(ShopItemButtonAppearance.NORMAL);
@@ -177,21 +169,7 @@ public class PlayerInfo : MonoBehaviour
         return null;
     } 
 
-    private Ability FindAbilityById(string abilityId)
-    {
-        if ((abilityId == "") | (abilityId is null))
-        {
-            return null;
-        }
-        foreach (Ability ability in abilities)
-        {
-            if (ability.templateId == abilityId)
-            {
-                return ability;
-            }
-        }
-        return null;
-    } 
+
 
     public void UpdateItemsPanel()
     {
@@ -270,12 +248,7 @@ public class PlayerInfo : MonoBehaviour
 
     public void ApplyAbilityEffect(string abilityId)
     {
-        Ability ability = FindAbilityById(abilityId);
-        if (ability is not null)
-        {
-            Debug.Log("ApplyAbilityEffect: Ability Index " + abilityId);
-            ability.Cast();
-        }
+        playerAbilitySystem.ApplyAbility(abilityId);
     }
 
 
@@ -325,24 +298,22 @@ public class PlayerInfo : MonoBehaviour
     public void ActivateOrDeactivateAbility(string abilityId)
     {
         Debug.Log("PlayerInfo:ActivateOrDeactivateAbility("+ abilityId.ToString() + ")");
-        for (int i = 0; i < abilities.Length; i++)
+        Ability ability = playerAbilitySystem.FindAbilityByTemplateId(abilityId);
+        if (ability)
         {
-            if (abilities[i].templateId == abilityId)
+            Debug.Log("PlayerInfo:ActivateOrDeactivateAbility:Template ID Found");
+            Debug.Log("PlayerInfo:ActivateOrDeactivateAbility:AbilityStatus " + ability.GetStatus().ToString());
+            if (ability.GetStatus() == AbilityStatus.INACTIVE)
             {
-                Debug.Log("PlayerInfo:ActivateOrDeactivateAbility:Template ID Found");
-                Debug.Log("PlayerInfo:ActivateOrDeactivateAbility:AbilityStatus " + abilities[i].GetStatus().ToString());
-                if (abilities[i].GetStatus() == AbilityStatus.INACTIVE)
-                {
-                    Debug.Log("PlayerInfo:ActivateOrDeactivateAbility:AbilityStatus INACTIVE branch");
-                    ActivateAbility(i);
-                } else if (abilities[i].GetStatus() == AbilityStatus.ACTIVE)
-                {
-                    Debug.Log("PlayerInfo:ActivateOrDeactivateAbility:AbilityStatus ACTIVE branch");
-                    DeactivateAbility(i);
-                }
-                UpdateAbilitiesPanel();
-                return;
+                Debug.Log("PlayerInfo:ActivateOrDeactivateAbility:AbilityStatus INACTIVE branch");
+                ActivateAbility(abilityId);
+            } else if (ability.GetStatus() == AbilityStatus.ACTIVE)
+            {
+                Debug.Log("PlayerInfo:ActivateOrDeactivateAbility:AbilityStatus ACTIVE branch");
+                DeactivateAbility(abilityId);
             }
+            UpdateAbilitiesPanel();
+            return;
         }
         return;
     }
@@ -368,10 +339,16 @@ public class PlayerInfo : MonoBehaviour
 
     }
 
-    private void ActivateAbility(int abilityNum)
+    private void ActivateAbility(string abilityId)
     {
-        abilities[abilityNum].SetStatus(AbilityStatus.ACTIVE);            
-        activeAbilities[activeAbilityToSetup] = abilities[abilityNum].templateId;
+        Ability ability = playerAbilitySystem.FindAbilityByTemplateId(abilityId);
+        if (ability)
+        {
+            ability.SetStatus(AbilityStatus.ACTIVE);
+            activeAbilities[activeAbilityToSetup] = abilityId;
+        }
+        // abilities[abilityNum].SetStatus(AbilityStatus.ACTIVE);            
+        // activeAbilities[activeAbilityToSetup] = abilities[abilityNum].templateId;
         SetNextActiveAbilityToSetup();
 
     }
@@ -389,16 +366,12 @@ public class PlayerInfo : MonoBehaviour
         }
     }
 
-    private void DeactivateAbility(int abilityNum)
+    private void DeactivateAbility(string abilityId)
     {
-        abilities[abilityNum].SetStatus(AbilityStatus.INACTIVE);
-        for (int i = 0; i < activeAbilities.Length; i++)
+        Ability ability = playerAbilitySystem.FindAbilityByTemplateId(abilityId);
+        if (ability)
         {
-            if (activeAbilities[i] == abilities[abilityNum].templateId)
-            {
-                activeAbilities[i] = "";
-                return;
-            }
+            ability.SetStatus(AbilityStatus.INACTIVE);
         }
     }
 

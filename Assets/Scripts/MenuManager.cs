@@ -277,28 +277,30 @@ public void DisplayItemsAndAbilities()
     {
         int i = 0;
         Debug.Log("MenuManager:UpdateAbilities:Start");
+        List<string> abilitiesIds =  playerInfo.playerAbilitySystem.GetAbilitiesIds();
         foreach (ShopItemButton itemButton in abilityButtons)
         {
             itemButton.SetContentStatus(false);
             itemButton.quantityPanel.gameObject.SetActive(false);
             itemButton.pricePanel.SetActive(false);
             itemButton.SetAppearence(ShopItemButtonAppearance.NORMAL);
-            if (i < playerInfo.abilities.Length)
+            if (i < abilitiesIds.Count)
             {
-                if (playerInfo.abilities[i].GetStatus() != AbilityStatus.EMPTY)
+                Ability currentAbility = playerInfo.playerAbilitySystem.FindAbilityByTemplateId(abilitiesIds[i]);
+                if (currentAbility.GetStatus() != AbilityStatus.EMPTY)
                 {
                     // itemButton.gameObject.SetActive(true);
-                    itemButton.contentId = playerInfo.abilities[i].templateId;
-                    itemButton.SetContentStatus(true, playerInfo.abilities[i].icon);
+                    itemButton.contentId = currentAbility.templateId;
+                    itemButton.SetContentStatus(true, currentAbility.icon);
                     // itemButton.image.sprite = playerInfo.items[i].icon;
                     itemButton.quantityPanel.gameObject.SetActive(false);
 
                     itemButton.pricePanel.SetActive(false);
 
-                    itemButton.description = playerInfo.abilities[i].description;
-                    itemButton.title = playerInfo.abilities[i].title;
+                    itemButton.description = currentAbility.description;
+                    itemButton.title = currentAbility.title;
                     itemButton.isEmpty = false;
-                    if (playerInfo.abilities[i].GetStatus() == AbilityStatus.ACTIVE)
+                    if (currentAbility.GetStatus() == AbilityStatus.ACTIVE)
                     {
                         itemButton.SetAppearence(ShopItemButtonAppearance.HIGHLIGHTED);
                     }

@@ -62,7 +62,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5917342642428946326}
-  - {fileID: 1183634881190362171}
   m_Father: {fileID: 3565501861169997321}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &584372735293755242
@@ -317,37 +316,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!1 &5156979653539110942
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 3268380134713696064}
-  m_Layer: 0
-  m_Name: RemoveAggroZeroPoint
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &3268380134713696064
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5156979653539110942}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.53, y: -1.28, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 267556049450811051}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5219497006449208863
 GameObject:
   m_ObjectHideFlags: 0
@@ -380,37 +348,6 @@ Transform:
   - {fileID: 3101394610088400379}
   - {fileID: 9075493101766832524}
   m_Father: {fileID: 3170898817431830956}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &5287696687295944496
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1183634881190362171}
-  m_Layer: 0
-  m_Name: AbilityCastPoint - Stick
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1183634881190362171
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5287696687295944496}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.44, y: -1.8, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 6111371785230330044}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5668195556191492175
 GameObject:
@@ -496,37 +433,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!1 &6044725397237767335
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 5206096860747779886}
-  m_Layer: 0
-  m_Name: AbilityCastPoint - Mouth
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &5206096860747779886
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6044725397237767335}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.14, y: -0.8, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 5054979891842115678}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6785211377372478857
 GameObject:
   m_ObjectHideFlags: 0
@@ -674,7 +580,6 @@ Transform:
   m_Children:
   - {fileID: 7066420264503496508}
   - {fileID: 844953872468330868}
-  - {fileID: 5206096860747779886}
   m_Father: {fileID: 3170898817431830956}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &5941459820825954219
@@ -927,6 +832,9 @@ MonoBehaviour:
     animTriggerName: attack2
     SFXId: 0
     effectLaunchPoint: {fileID: 5917342642428946326}
+  effectCastPointTop: {fileID: 844953872468330868}
+  effectCastPointMiddle: {fileID: 5345112616010713895}
+  effectCastPointBottom: {fileID: 5917342642428946326}
 --- !u!1 &7852745255013318877
 GameObject:
   m_ObjectHideFlags: 0
@@ -1134,9 +1042,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3239813365062402447, guid: 42ea276519fef0d4683273f4f8d0fd9d, type: 3}
       insertIndex: 3
       addedObject: {fileID: 7039303394570757133}
-    - targetCorrespondingSourceObject: {fileID: 3239813365062402447, guid: 42ea276519fef0d4683273f4f8d0fd9d, type: 3}
-      insertIndex: 5
-      addedObject: {fileID: 3268380134713696064}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 4165799610135057531, guid: 42ea276519fef0d4683273f4f8d0fd9d, type: 3}
       insertIndex: -1
@@ -1186,7 +1091,7 @@ MonoBehaviour:
   enemyDetectionRange: 20
   enemyDetectionLeftBound: {fileID: 5203774881859365864}
   enemyDetectionRightBound: {fileID: 3627541888897007622}
-  removeAggroZeroPoint: {fileID: 3268380134713696064}
+  removeAggroZeroPoint: {fileID: 0}
   removeAggroDistance: 20
 --- !u!4 &3627541888897007622 stripped
 Transform:

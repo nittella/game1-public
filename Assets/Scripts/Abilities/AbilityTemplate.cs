@@ -18,7 +18,10 @@ public class AbilityTemplate : MonoBehaviour
     [SerializeField] private float cooldownTime = 1.0f;
     [SerializeField] private float castTime = 0f;
 
-    [SerializeField] private Object visualEffectPrefab;
+    [SerializeField] private GameObject visualEffectPrefab;
+    [SerializeField] private AbilityEffectCastPointType effectCastPointType;
+    [SerializeField] private int SFXId;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -67,8 +70,18 @@ public class AbilityTemplate : MonoBehaviour
         return castTime;
     }
 
-    public Object GetVisualEffect()
+    public GameObject GetVisualEffect()
     {
         return visualEffectPrefab;
+    }
+
+    public AbilityEffectCastPointType GetAbilityEffectCastPointType()
+    {
+        return effectCastPointType;
+    }
+
+    public int GetSFXId()
+    {
+        return SFXId;
     }
 }
