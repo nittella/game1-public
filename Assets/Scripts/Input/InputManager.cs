@@ -48,12 +48,15 @@ public class InputManager : MonoBehaviour
 
     public void JumpPressed(InputAction.CallbackContext context)
     {
+        Debug.Log("Input Manager -> JumpPressed");
         if (context.performed)
         {
+            Debug.Log("Input Manager -> JumpPressed -> PREFORMED");
             jumpPressed = true;
         }
         else if (context.canceled)
         {
+            Debug.Log("Input Manager -> JumpPressed -> CANCELLED");
             jumpPressed = false;
         }
     }

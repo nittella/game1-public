@@ -70,3 +70,13 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# Claude Code local state and worktrees
+/.claude/
+
+# JetBrains Rider
+.idea/
+
+# Unlicensed third-party experiment, kept locally only.
+# Its own README states the author released it without a license.
+/[Aa]ssets/KawaseBlur*

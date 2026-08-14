@@ -39,24 +39,42 @@ TagManager:
   - 
   - 
   m_SortingLayers:
-  - name: Background
+  - name: Background  1
     uniqueID: 1196546017
+    locked: 0
+  - name: Background 2
+    uniqueID: 308207639
+    locked: 0
+  - name: Background 3
+    uniqueID: 1356571757
+    locked: 0
+  - name: Background Ground
+    uniqueID: 1453639043
     locked: 0
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Behind Ground
+    uniqueID: 4110361711
+    locked: 0
   - name: Ground2
     uniqueID: 268444859
+    locked: 0
+  - name: Ground
+    uniqueID: 2780841147
+    locked: 0
+  - name: Behind Player
+    uniqueID: 3051557255
     locked: 0
   - name: Player
     uniqueID: 732211383
     locked: 0
-  - name: Decorations
+  - name: Before Player
     uniqueID: 1854470551
     locked: 0
-  - name: First plan
+  - name: First plan 2
     uniqueID: 1990551319
     locked: 0
-  - name: Ground
-    uniqueID: 2780841147
+  - name: First plan 1
+    uniqueID: 1402309781
     locked: 0

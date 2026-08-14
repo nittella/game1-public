@@ -27,7 +27,22 @@ public class CameraController : MonoBehaviour
     }
 
     // Update is called once per frame
+
+    void Update()
+    {
+        Move();
+    }
+    void FixedUpdate()
+    {
+        Move();
+    }
+
     void LateUpdate()
+    {
+        Move();
+    }
+
+    void Move ()
     {
         transform.position = new Vector3(target.position.x, target.position.y, transform.position.z);
 
